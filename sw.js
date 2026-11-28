@@ -103,6 +103,11 @@ self.addEventListener('fetch',e=>{
     return;
   }
   if(u.origin!==location.origin)return;
+  /* Navigations (index.html): network-first with cache fallback and NO 4s cache race — a refresh must load the new version when online (v3.15.47). */
+  if(req.mode==='navigate'){
+    e.respondWith(fromNet(req).catch(()=>caches.match(req,{ignoreSearch:true}).then(h=>h||navFallback()).then(h=>h||Response.error())));
+    return;
+  }
   e.respondWith(new Promise(res=>{
     let done=false;
     const t=setTimeout(()=>{caches.match(req,{ignoreSearch:true}).then(h=>{if(h&&!done){done=true;res(h)}})},4000);
