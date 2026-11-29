@@ -59,7 +59,7 @@ h3{font-family:'Sora','Hind Siliguri','Poppins',sans-serif;font-size:16px;font-w
 .ic26{width:26px;height:26px}
 .hmscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 0 4px} .hmscroll::-webkit-scrollbar{display:none} .hmpage{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,auto));gap:12px} .hmdot{width:8px;height:8px;border-radius:50%;border:0;background:var(--hair);padding:0;cursor:pointer;min-height:0;flex:none;transition:width .25s ease,border-radius .25s ease,background-color .25s ease} .hmdot.on{background:var(--accent);width:22px;border-radius:999px} .hmdots{gap:8px;transition:gap .25s ease} .hmcard{min-width:0} .hmcard .ic{color:var(--icink);background:transparent;width:28px;height:28px} .hmcard .aimark{color:var(--accent)}
 .hmcard{background:var(--soft);border:1px solid var(--hair);border-radius:16px;box-shadow:var(--cardsh);color:var(--text);min-height:0;aspect-ratio:1/1;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.hmcard b{font-size:12px;line-height:1.3}
+.hmcard b{font-size:12px;line-height:1.3;font-family:'Poppins','Hind Siliguri','Noto Sans Bengali',sans-serif}
 
 .pill{background:var(--accsoft);color:var(--accent);font-weight:600;border-radius:20px;padding:4px 14px;font-size:13px;white-space:nowrap}
 .pill.warn{background:var(--warnsoft);color:var(--warn)}
@@ -392,6 +392,8 @@ html[data-mono="1"] .bcar-cta{background:#FFFFFF;color:#1C1C1C}
 .rdlb{display:inline-flex;align-items:center;gap:10px;min-width:0}
 .rdlb svg{flex:none;color:var(--muted)}
 .rdval{color:var(--muted);font-weight:600;white-space:nowrap}
+.rdrow.rdstack{flex-direction:column;align-items:flex-start;gap:2px}
+.rdrow.rdstack .rdval{white-space:normal;margin-left:28px}
 .rdchv{color:var(--muted);font-weight:400}
 .rdmore{color:var(--muted)}
 .rddng{color:var(--warn)}
@@ -1094,7 +1096,7 @@ window.I18N_PAT.push(
 <script src="./qrcode-generator.js" defer></script>
 <script>
 "use strict";
-var APP_VERSION='3.15.54',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
+var APP_VERSION='3.15.55',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
 var SUBJ=[];
 var FS={xs:[0.8,'Very small'],s:[0.88,'Small'],ls:[0.92,'Lower medium'],m:[0.95,'Medium'],um:[1.05,'Upper medium'],l:[1.15,'Large'],xl:[1.3,'Very large']};
 var DRE=/^\d{4}-\d{2}-\d{2}$/;
@@ -1958,7 +1960,7 @@ try{startChatLastListener()}catch(e){}
     cdRing='<div style="text-align:center"><svg width="68" height="68" viewBox="0 0 68 68" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(cdFrac*100)+'" style="display:block;margin:0 auto"><circle cx="34" cy="34" r="28" fill="none" style="stroke:var(--banbartrack,rgba(255,255,255,.25))" stroke-width="7"/><circle cx="34" cy="34" r="28" fill="none" style="stroke:var(--banqa,var(--accent))" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="'+(175.9*(1-cdFrac)).toFixed(1)+'" transform="rotate(-90 34 34)"/><text x="34" y="38" text-anchor="middle" style="fill:var(--bantext,#fff)" font-size="16" font-weight="700">'+cdDays+'</text></svg><div style="font-size:13px;margin-top:4px">'+esc(cdNext.name.slice(0,14))+' · '+cdLabel+'</div></div>';}
   
   var ringT=tt?'<div style="text-align:center"><svg width="68" height="68" viewBox="0 0 68 68" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'" style="display:block;margin:0 auto"><circle cx="34" cy="34" r="28" fill="none" style="stroke:var(--banbartrack,rgba(255,255,255,.25))" stroke-width="7"/><circle cx="34" cy="34" r="28" fill="none" style="stroke:var(--banqa,var(--accent))" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="'+(175.9*(1-p/100)).toFixed(1)+'" transform="rotate(-90 34 34)" style="filter:drop-shadow(0 0 2px var(--banbartrack,rgba(255,255,255,.45)))"/><text x="34" y="38" text-anchor="middle" style="fill:var(--bantext,#fff)" font-size="16" font-weight="700">'+p+'%</text></svg><div style="font-size:13px;margin-top:4px">'+n+' / '+tt+' <span>Tasks</span></div></div>':'';var ringH=hPlan?'<div style="text-align:center"><svg width="68" height="68" viewBox="0 0 68 68" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+hp+'" style="display:block;margin:0 auto"><circle cx="34" cy="34" r="28" fill="none" style="stroke:var(--banbartrack,rgba(255,255,255,.25))" stroke-width="7"/><circle cx="34" cy="34" r="28" fill="none" style="stroke:var(--banqa,var(--accent))" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="'+(175.9*(1-hp/100)).toFixed(1)+'" transform="rotate(-90 34 34)" style="filter:drop-shadow(0 0 2px var(--banbartrack,rgba(255,255,255,.45)))"/><text x="34" y="38" text-anchor="middle" style="fill:var(--bantext,#fff)" font-size="13" font-weight="700">'+fmtMin(hDone)+'</text></svg><div style="font-size:13px;margin-top:4px">'+'/ '+fmtMin(hPlan)+' <span>Hours</span></div></div>':'';var ringN=(!tt&&!hPlan)?'<div style="font-size:14px;text-align:center;padding:10px 0;flex:1 1 100%">'+(bn?'আজ '+fmtMin(hDone)+' পড়া হয়েছে • আজ কোনো পরিকল্পনা নেই':'Studied '+fmtMin(hDone)+' today • No plan for today')+'</div>':''; var bannerHtml=bcarHtml({ringT:ringT,ringH:ringH,ringN:ringN,cdRing:cdRing,cdNext:cdNext,n:n,tt:tt,hDone:hDone,hPlan:hPlan,bn:bn});
-  h+=bannerHtml+missedRemCard()+tasksSummaryCard()+homeMenuHtml()+riskHtml()+questLineHtml()+chipHtml();
+  h+=bannerHtml+missedRemCard()+tasksSummaryCard()+homeMenuHtml()+riskHtml()+chipHtml();
   var lb=effBackupDate(),lbDays=lb?Math.round((pd(today())-pd(lb))/86400000):999;if(lbDays>3)h+='<div class="flag" style="background:var(--warnsoft);color:var(--warn)">Your data is only on this phone. No backup in the last 3 days.<button class="sm" style="margin-top:8px;width:100%" data-act="export"><svg class="ic ic18" style="margin-right:8px"><use href="#i-download"/></svg>Export backup</button></div>';
   if(od)h+='<div class="flag">'+od+' overdue task'+(od>1?'s':'')+' not done. <button class="sm" style="margin-top:8px;width:100%;background:#DC2626;color:#fff" data-act="gooverdue">Review and reschedule</button></div>';
   return h}
@@ -3580,7 +3582,7 @@ function illAplus(){return'<svg class="ill" viewBox="0 0 140 120" aria-hidden="t
 /* ---------- headers, rows ---------- */
 function sbtn(){return'<button class="dotb ln" data-act="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>'}
 function backBtn(){return'<button class="back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>'}
-function themeQp(){var _qm=(state&&state.prefs&&state.prefs.theme&&state.prefs.theme.mode)||'light',_ql=(_qm==='light'||_qm==='mono-light'||_qm==='mono')||(_qm==='auto'&&(function(){var _hh=new Date().getHours();return _hh>=6&&_hh<19})());return'<button class="qpbtn" data-act="themeqp" aria-label="Theme"><svg viewBox="0 0 24 24">'+(_ql?'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>':'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>')+'</svg></button>'}
+function themeQp(){var _qm=(state&&state.prefs&&state.prefs.theme&&state.prefs.theme.mode)||'light',_ql=(_qm==='light'||_qm==='mono-light'||_qm==='mono')||(_qm==='auto'&&(function(){var _hh=new Date().getHours();return _hh>=6&&_hh<19})());return'<button class="qpbtn" data-act="themeqp" aria-label="Theme"><svg viewBox="0 0 24 24">'+(_ql?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>')+'</svg></button>'}
 function head(title){var isSub=(typeof tab!=='undefined'&&(tab.indexOf('s_')===0||tab==='logs'||tab==='schsettings'||tab==='avatar'));return'<div class="head slide">'+backBtn()+'<h1>'+title+'</h1>'+((title==='Settings'||tab==='settings')?themeQp():(isSub?'':gear()))+'</div>'}
 function srow(page,icon,title,desc){return'<button class="srow" data-act="sp" data-v="'+page+'"><span class="ic"><svg viewBox="0 0 24 24">'+icon+'</svg></span><span class="st"><b>'+title+'</b><small>'+desc+'</small></span><i class="ch"></i></button>'}
 function daypart(){var h=new Date().getHours();return h>=4&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':h>=17&&h<21?'Good evening':'Good night'}
@@ -3609,9 +3611,10 @@ function applyTheme(){var t=state.prefs.theme;if(t.mode==='auto'){var hh=new Dat
 /* ---------- search ---------- */
 var searchQ='',setY=0;
 var SSETTINGS=[
- {k:'settings theme monochrome colour color একরঙা থিম সেটিং',t:'Monochrome',d:'One color theme',bt:'একরঙা',bd:'এক রঙের থিম',v:'settings'},
- {k:'settings language bangla english bhasha ভাষা সেটিং',t:'Language',d:'বাংলা or English',bt:'ভাষা ও লেখা',bd:'ভাষা ও লেখার সাইজ',v:'s_language'},
  {k:'settings profile name avatar photo প্রোফাইল নাম ছবি সেটিং',t:'Profile & Avatar',d:'Display name and avatar',bt:'প্রোফাইল ও অ্যাভাটার',bd:'তোমার নাম ও ছবি',v:'s_profile'},
+ {k:'settings friends add friend scan qr বন্ধু যোগ সেটিং',t:'Add Friend',d:'Share your QR, add friends',bt:'বন্ধু যোগ করুন',bd:'QR শেয়ার করো, বন্ধু যোগ করো',v:'addfriend'},
+ {k:'settings language bangla english bhasha ভাষা সেটিং',t:'Language',d:'বাংলা or English',bt:'ভাষা ও লেখা',bd:'ভাষা ও লেখার সাইজ',v:'s_language'},
+ {k:'settings theme monochrome colour color একরঙা থিম সেটিং',t:'Monochrome',d:'One color theme',bt:'একরঙা',bd:'এক রঙের থিম',v:'settings'},
  {k:'settings routine data backup export import restore reset limit week start ডেটা ব্যাকআপ সেটিং',t:'Routine & Data',d:'Backup, daily limit, week start',bt:'রুটিন ও ডেটা',bd:'রুটিন আপডেট, দৈনিক সীমা, ব্যাকআপ',v:'s_data'},
  {k:'settings about version info সম্পর্কে সেটিং',t:'About',d:'About Agradia',bt:'Agradia সম্পর্কে',bd:'ভার্সন, তোমার ডেটা, ইনস্টল',v:'s_about'}];
 function editDist(a,b){var m=a.length,n=b.length,dp=[],i,j;if(!m)return n;if(!n)return m;for(i=0;i<=m;i++)dp[i]=[i];for(j=1;j<=n;j++)dp[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a.charCodeAt(i-1)===b.charCodeAt(j-1)?0:1));return dp[m][n]}
@@ -3758,26 +3761,28 @@ function vMore(){
   return head(bn?'সেটিংস':'Settings')+setSearchHtml()+'<div id="upd"></div>'
     +sec(bn?'অ্যাকাউন্ট':'Account',true)+'<div class="setcard">'
     +srow('s_account',I.p,bn?'অ্যাকাউন্ট':'Account',acctSub)
-    +srow('s_profile',I.v,bn?'প্রোফাইল ও অ্যাভাটার':'Profile & Avatar',bn?'তোমার নাম ও ছবি':'Your name and picture')+'</div>'
+    +srow('s_profile',I.v,bn?'প্রোফাইল ও অ্যাভাটার':'Profile & Avatar',bn?'তোমার নাম ও ছবি':'Your name and picture')
+    +srow('addfriend','<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><path d="M17 4v5M14.5 6.5h5"/>',bn?'বন্ধু যোগ করুন':'Add Friend',bn?'QR শেয়ার করো, বন্ধু যোগ করো':'Share your QR, add friends')+'</div>'
     +sec(bn?'ডিসপ্লে':'Display')+'<div class="setcard">'
-    +'<div class="srow" data-v="monochrome"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></span><span class="st"><b>'+(bn?'একরঙা':'Monochrome')+'</b></span><input type="checkbox" class="ptg-check" id="monoTgSet" data-monotoggle="1"'+(_isMono?' checked':'')+'><label class="ptg" for="monoTgSet" aria-label="'+(bn?'একরঙা বদলান':'Toggle monochrome')+'"><span class="ptg-knob"></span></label></div>'
     +srow('s_language',I.l,bn?'ভাষা ও লেখা':'Language & Text',bn?'ভাষা ও লেখার সাইজ':'Language and text size')
+    +'<div class="srow" data-v="monochrome"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></span><span class="st"><b>'+(bn?'একরঙা':'Monochrome')+'</b></span><input type="checkbox" class="ptg-check" id="monoTgSet" data-monotoggle="1"'+(_isMono?' checked':'')+'><label class="ptg" for="monoTgSet" aria-label="'+(bn?'একরঙা বদলান':'Toggle monochrome')+'"><span class="ptg-knob"></span></label></div>'
     +srow('s_ai','<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',bn?'এআই':'AI',bn?'AI-এর কথা, মনে রাখা তথ্য':'AI talk style and memories')
     +srow('s_nav','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 11h18"/>',bn?'নেভিগেশন':'Navigation',bn?'নিচের বারের অংশ':'Bottom bar sections')+'</div>'
     +sec(bn?'অ্যাপ':'App')+'<div class="setcard">'
     +srow('s_data',I.d,bn?'রুটিন ও ডেটা':'Routine & Data',bn?'রুটিন আপডেট, দৈনিক সীমা, ব্যাকআপ':'Update routine, daily limit, backup')
     +srow('logs',I.g,bn?'লগ':'Logs',bn?'দুর্বল অধ্যায় ও ভুলের লগ':'Weak chapters and mistake log')
-    +srow('s_workout','<path d="M7 7v10M4 9v6M17 7v10M20 9v6M7 12h10"/>',bn?'ওয়ার্কআউট সেটিংস':'Workout Settings',bn?'ওয়ার্কআউট রুটিন, সময় ও অপশন':'Workout routines, time and options')
-    +srow('schsettings',ICONS.schedule,bn?'সময়সূচি সেটিংস':'Schedule Settings',bn?'ব্লকের মাঝের ডিফল্ট ব্যবধান':'Default gap between blocks')+'</div>'
+    +srow('schsettings',ICONS.schedule,bn?'সময়সূচি সেটিংস':'Schedule Settings',bn?'ব্লকের মাঝের ডিফল্ট ব্যবধান':'Default gap between blocks')
+    +srow('s_workout','<path d="M7 7v10M4 9v6M17 7v10M20 9v6M7 12h10"/>',bn?'ওয়ার্কআউট সেটিংস':'Workout Settings',bn?'ওয়ার্কআউট রুটিন, সময় ও অপশন':'Workout routines, time and options')+'</div>'
     +sec(bn?'অ্যাবাউট ও সাহায্য':'About & Support')+'<div class="setcard">'
+    +srow('faq','<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1.9-1.1 1.8"/><path d="M12 16.8v.4"/>',bn?'সাহায্য ও FAQ':'Help & FAQ',bn?'সাধারণ প্রশ্ন ও সাহায্য চাওয়া':'Common questions and asking for help')
+    +srow('s_about',I.i,bn?'Agradia সম্পর্কে':'About Agradia',bn?'ভার্সন, তোমার ডেটা, ইনস্টল':'Version, your data, install')
     +srow('s_howto',I.b,bn?'ব্যবহারের নিয়ম':'How to use',bn?'প্রতিটি অংশের নির্দেশনা':'Guides for each section')
-    +srow('s_about',I.i,bn?'Agradia সম্পর্কে':'About Agradia',bn?'ভার্সন, তোমার ডেটা, ইনস্টল':'Version, your data, install')+srow('faq','<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1.9-1.1 1.8"/><path d="M12 16.8v.4"/>',bn?'সাহায্য ও FAQ':'Help & FAQ',bn?'সাধারণ প্রশ্ন ও সাহায্য চাওয়া':'Common questions and asking for help')
     +'<div class="srow" data-v="shakeset"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/><path d="M2.5 9l1.5-2M2.5 15l1.5 2M21.5 9l-1.5-2M21.5 15l-1.5 2"/></svg></span><span class="st"><b>'+(bn?'ঝাঁকিয়ে সমস্যা জানানো':'Shake to report')+'</b><small>'+(bn?'৩ বার জোরে ঝাঁকালে সমস্যার শিট খুলবে':'Shake firmly 3 times to open the problem sheet')+'</small></span><input type="checkbox" class="ptg-check" id="shakeTgSet" data-shaketoggle="1"'+(state.prefs.shakeReport!==false?' checked':'')+'><label class="ptg" for="shakeTgSet" aria-label="'+(bn?'ঝাঁকিয়ে সমস্যা জানানো বদলান':'Toggle shake to report')+'"><span class="ptg-knob"></span></label></div>'
     +'<button class="srow" data-act="shareapp"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M8.3 10.8l6.4-3.6M8.3 13.2l6.4 3.6"/></svg></span><span class="st"><b>'+(state.prefs.lang==='bn'?'শেয়ার অ্যাপ্লিকেশন':'Share application')+'</b><small>'+(state.prefs.lang==='bn'?'বন্ধুদের কাছে লিঙ্ক পাঠান':'Send the link to friends')+'</small></span><i class="ch"></i></button>'+'</div>'
     +(window.__fbUser?('<hr style="margin:16px 0 4px;border:0;border-top:1px solid var(--hair)"><button data-cloud="logout" style="display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 4px;background:none;color:var(--warn);text-align:left;font-size:16px;font-weight:500"><span style="width:21px;height:21px;flex:none"><svg viewBox="0 0 24 24" style="width:21px;height:21px;fill:none;stroke:var(--warn);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span><span>'+(bn?'লগ আউট':'Log out')+'</span></button>'):'')}
 function vSLanguage(){var bn=state.prefs.lang==='bn';var FSM={xs:'খুব ছোট',s:'ছোট',ls:'একটু ছোট',m:'মাঝারি',um:'একটু বড়',l:'বড়',xl:'খুব বড়'};var L=state.prefs.lang,h=head(bn?'ভাষা ও লেখা':'Language & Text');
   h+='<h3>'+(bn?'ভাষা':'Language')+'</h3><button class="opt'+(L==='bn'?' on':'')+'" data-act="lang" data-v="bn"><i></i><svg viewBox="0 0 30 20" style="width:22px;height:15px;flex:none;border-radius:2px;margin:0 8px"><rect width="30" height="20" fill="#006a4e"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/></svg>বাংলা</button><button class="opt'+(L==='en'?' on':'')+'" data-act="lang" data-v="en"><i></i><svg viewBox="0 0 30 20" style="width:22px;height:15px;flex:none;border-radius:2px;margin:0 8px"><rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.6"/></svg>English</button>';
-  if(!AI_HIDDEN)h+='<h3>'+(bn?'AI চ্যাটের ভাষা':'AI chat language')+'</h3><button class="opt'+(state.prefs.aiLang==='bn'?' on':'')+'" data-act="ailang" data-v="bn"><i></i>'+(bn?'বাংলা (ডিফল্ট)':'Bangla (default)')+'</button><button class="opt'+(state.prefs.aiLang==='en'?' on':'')+'" data-act="ailang" data-v="en"><i></i>English</button>';
+  if(!AI_HIDDEN)h+='<h3>'+(bn?'AI চ্যাটের ভাষা':'AI chat language')+'</h3><select id="aiLangSel" data-pref="aiLang" aria-label="'+(bn?'AI চ্যাটের ভাষা':'AI chat language')+'"><option value="bn"'+(state.prefs.aiLang==='en'?'':' selected')+'>'+(bn?'বাংলা (ডিফল্ট)':'Bangla (default)')+'</option><option value="en"'+(state.prefs.aiLang==='en'?' selected':'')+'>English</option></select>';
   h+='<h3>'+(bn?'লেখার সাইজ':'Text size')+'</h3><select id="fsSel" data-pref="fs" aria-label="'+(bn?'লেখার সাইজ':'Text size')+'">'+Object.keys(FS).map(function(k){return'<option value="'+k+'"'+(state.prefs.fs===k?' selected':'')+'>'+(bn?FSM[k]:FS[k][1])+'</option>'}).join('')+'</select><p class="sub">Aa — '+(bn?FSM[state.prefs.fs]:FS[state.prefs.fs][1])+'</p>';
   return h}
 
@@ -3825,7 +3830,7 @@ function vSData(){var bn=state.prefs.lang==='bn';var lim=state.prefs.limit,h=hea
     h+='<p class="rdsec-h">'+(bn?'ব্যাকআপ':'Backup')+'</p>';
     h+='<section class="card"><button class="rdrow" data-act="export"><span class="rdlb"><svg class="ic ic18"><use href="#i-download"/></svg>'+(bn?'ব্যাকআপ এক্সপোর্ট':'Export backup')+'</span><span class="rdchv">›</span></button><input type="file" id="file" accept=".json,application/json" hidden><input type="file" id="bfile" accept=".json,application/json" hidden>';
     h+='<div class="rdrow"><span class="rdlb"><svg class="ic ic18"><use href="#i-check"/></svg>'+(bnH?'শেষ ব্যাকআপ':'Last backup')+'</span><span class="rdval">'+(lbH?esc(fmtShort(lbH)):(bnH?'কখনো নেওয়া হয়নি':'Never'))+'</span></div>';
-    h+='<div class="rdrow"><span class="rdlb"><svg class="ic ic18"><use href="#i-records"/></svg>'+(bnH?'বর্তমান ডেটা':'Current data')+'</span><span class="rdval">'+state.routine.tasks.length+' '+(bnH?'কাজ':'tasks')+' · '+state.routine.days.length+' '+(bnH?'তারিখ':'dates')+' · '+state.sessions.length+' '+(bnH?'রেকর্ড':'records')+' · '+fmtMin(totMinH)+'</span></div>';
+    h+='<div class="rdrow rdstack"><span class="rdlb"><svg class="ic ic18"><use href="#i-records"/></svg>'+(bnH?'বর্তমান ডেটা':'Current data')+'</span><span class="rdval">'+state.routine.tasks.length+' '+(bnH?'কাজ':'tasks')+' · '+state.routine.days.length+' '+(bnH?'তারিখ':'dates')+' · '+state.sessions.length+' '+(bnH?'রেকর্ড':'records')+' · '+fmtMin(totMinH)+'</span></div>';
     h+=backupStatusHtml();
     h+='</section>';
     h+='<p class="rdsec-h">'+(bn?'আমার রুটিন':'My routine')+'</p>';
@@ -3989,7 +3994,7 @@ document.addEventListener('change',function(e){
   else if(t.id==='chatvideofile'&&t.files[0]){var vf=t.files[0];t.value='';handleChatVideo(vf)}
   else if(t.id==='chatfile'&&t.files[0]){var cf=t.files[0];t.value='';handleChatImage(cf)}
   else if(t.id==='avfile'&&t.files[0]){var af=t.files[0];t.value='';cropDlg(af)}
-  else if(D.pref==='fs'){if(FS[t.value]){state.prefs.fs=t.value;save();render(true)}}
+  else if(D.pref==='fs'){if(FS[t.value]){state.prefs.fs=t.value;save();render(true)}}else if(D.pref==='aiLang'){if(t.value==='bn'||t.value==='en'){state.prefs.aiLang=t.value;save();render(true)}}
   else if(D.pname!==undefined){state.prefs.name=str(t.value,24).trim();save();toast(__L('Name saved.','নাম সেভ হয়েছে।'));render(true)}
   else if(D.jump&&t.value){selKey=t.value;render()}
   else if(D.schjump&&t.value){schDate=t.value;render()}
@@ -4180,7 +4185,7 @@ document.addEventListener('click',function(e){
       else if(mv2==='vlist'||mv2==='vcal'){state.prefs.routineView=mv2==='vcal'?'cal':'list';save();render(true)}
       break;
     case'back':if(tab==='notifications'&&notifSelMode){notifSelMode=false;notifSel={};notifMenuOpen=false;render(true);break}backTo();break;
-    case'sp':if(D.v==='schsettings'){schSettingsDlg();break}if(D.v==='shakeset'){state.prefs.shakeReport=state.prefs.shakeReport===false;save();try{shakeSheetSync()}catch(e){}render(true);break}setY=window.scrollY;go(D.v);break;
+    case'sp':if(D.v==='schsettings'){schSettingsDlg();break}if(D.v==='shakeset'){state.prefs.shakeReport=state.prefs.shakeReport===false;save();try{shakeSheetSync()}catch(e){}render(true);break}if(D.v==='addfriend')prevTab=tab;setY=window.scrollY;go(D.v);break;
     case'search':if(tab!=='search')prevTab=tab;searchQ='';go('search');setTimeout(function(){var q=document.getElementById('sq');if(q)q.focus()},60);break;case'setsearch':setSearchOpen=!setSearchOpen;if(!setSearchOpen)setQ='';render(true);setTimeout(function(){var q=document.getElementById('setq');if(q)q.focus()},60);break;case'setsearchx':setSearchOpen=false;setQ='';render(true);break;
     case'srt':selKey=D.k;edit=false;go('routine');break;
     case'srs':recP='subjects';recAnchor='';go('records');break;
