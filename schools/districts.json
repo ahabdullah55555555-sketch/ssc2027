@@ -1,0 +1,666 @@
+{
+ "source": "@abdurrahmanbd/bd-institution-list",
+ "version": "2.0.0",
+ "sourceDate": "BANBEIS EIIN list 2026 (per package README/CHANGELOG 2026-11-26)",
+ "license": "MIT — Copyright (c) 2026 Abdur Rahman Mahmud; include copyright+permission notice in copies/substantial portions",
+ "generated": "2026-12-01",
+ "rule": "institutionType='school' OR officialType='school-and-college'; excludes colleges-only, universities, madrashas, technical",
+ "schema": "per-district file = minified JSON array of [en, bn, eiin, upazila]; bn=null when missing or garbled (no Bengali-script chars); eiin/upazila null when missing; en verbatim ALL CAPS from source; sorted by upazila then en",
+ "totalSchools": 22408,
+ "totalBytes": 3238521,
+ "totalGzipBytes": 619264,
+ "properBangla": 21823,
+ "properBanglaPct": 97.39,
+ "districts": [
+  {
+   "en": "Bagerhat",
+   "bn": "বাগেরহাট",
+   "div": "Khulna",
+   "divBn": "খুলনা",
+   "file": "bagerhat.json",
+   "n": 342,
+   "bytes": 53606,
+   "gzipBytes": 9773
+  },
+  {
+   "en": "Bandarban",
+   "bn": "বান্দরবান",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "bandarban.json",
+   "n": 74,
+   "bytes": 10155,
+   "gzipBytes": 2279
+  },
+  {
+   "en": "Barguna",
+   "bn": "বরগুনা",
+   "div": "Barishal",
+   "divBn": "বরিশাল",
+   "file": "barguna.json",
+   "n": 197,
+   "bytes": 31003,
+   "gzipBytes": 5902
+  },
+  {
+   "en": "Barishal",
+   "bn": "বরিশাল",
+   "div": "Barishal",
+   "divBn": "বরিশাল",
+   "file": "barishal.json",
+   "n": 481,
+   "bytes": 75213,
+   "gzipBytes": 13506
+  },
+  {
+   "en": "Bhola",
+   "bn": "ভোলা",
+   "div": "Barishal",
+   "divBn": "বরিশাল",
+   "file": "bhola.json",
+   "n": 296,
+   "bytes": 45381,
+   "gzipBytes": 7884
+  },
+  {
+   "en": "Bogura",
+   "bn": "বগুড়া",
+   "div": "Rajshahi",
+   "divBn": "রাজশাহী",
+   "file": "bogura.json",
+   "n": 516,
+   "bytes": 74983,
+   "gzipBytes": 14006
+  },
+  {
+   "en": "Brahmanbaria",
+   "bn": "ব্রাহ্মণবাড়িয়া",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "brahmanbaria.json",
+   "n": 304,
+   "bytes": 45095,
+   "gzipBytes": 9266
+  },
+  {
+   "en": "Chandpur",
+   "bn": "চাঁদপুর",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "chandpur.json",
+   "n": 312,
+   "bytes": 45170,
+   "gzipBytes": 9186
+  },
+  {
+   "en": "Chapainawabganj",
+   "bn": "চাঁপাইনবাবগঞ্জ",
+   "div": "Rajshahi",
+   "divBn": "রাজশাহী",
+   "file": "chapainawabganj.json",
+   "n": 260,
+   "bytes": 36167,
+   "gzipBytes": 6651
+  },
+  {
+   "en": "Chattogram",
+   "bn": "চট্টগ্রাম",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "chattogram.json",
+   "n": 892,
+   "bytes": 135146,
+   "gzipBytes": 26320
+  },
+  {
+   "en": "Chuadanga",
+   "bn": "চুয়াডাঙ্গা",
+   "div": "Khulna",
+   "divBn": "খুলনা",
+   "file": "chuadanga.json",
+   "n": 153,
+   "bytes": 22864,
+   "gzipBytes": 4279
+  },
+  {
+   "en": "Cox's Bazar",
+   "bn": "কক্সবাজার",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "coxs-bazar.json",
+   "n": 271,
+   "bytes": 37489,
+   "gzipBytes": 7701
+  },
+  {
+   "en": "Cumilla",
+   "bn": "কুমিল্লা",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "cumilla.json",
+   "n": 684,
+   "bytes": 99677,
+   "gzipBytes": 19396
+  },
+  {
+   "en": "Dhaka",
+   "bn": "ঢাকা",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "dhaka.json",
+   "n": 1152,
+   "bytes": 149624,
+   "gzipBytes": 30471
+  },
+  {
+   "en": "Dinajpur",
+   "bn": "দিনাজপুর",
+   "div": "Rangpur",
+   "divBn": "রংপুর",
+   "file": "dinajpur.json",
+   "n": 725,
+   "bytes": 101246,
+   "gzipBytes": 17660
+  },
+  {
+   "en": "Faridpur",
+   "bn": "ফরিদপুর",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "faridpur.json",
+   "n": 272,
+   "bytes": 38624,
+   "gzipBytes": 7983
+  },
+  {
+   "en": "Feni",
+   "bn": "ফেনী",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "feni.json",
+   "n": 216,
+   "bytes": 30349,
+   "gzipBytes": 6425
+  },
+  {
+   "en": "Gaibandha",
+   "bn": "গাইবান্ধা",
+   "div": "Rangpur",
+   "divBn": "রংপুর",
+   "file": "gaibandha.json",
+   "n": 444,
+   "bytes": 67085,
+   "gzipBytes": 11768
+  },
+  {
+   "en": "Gazipur",
+   "bn": "গাজীপুর",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "gazipur.json",
+   "n": 594,
+   "bytes": 80631,
+   "gzipBytes": 15680
+  },
+  {
+   "en": "Gopalganj",
+   "bn": "গোপালগঞ্জ",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "gopalganj.json",
+   "n": 216,
+   "bytes": 33078,
+   "gzipBytes": 7055
+  },
+  {
+   "en": "Habiganj",
+   "bn": "হবিগঞ্জ",
+   "div": "Sylhet",
+   "divBn": "সিলেট",
+   "file": "habiganj.json",
+   "n": 219,
+   "bytes": 31068,
+   "gzipBytes": 6505
+  },
+  {
+   "en": "Jamalpur",
+   "bn": "জামালপুর",
+   "div": "Mymensingh",
+   "divBn": "ময়মনসিংহ",
+   "file": "jamalpur.json",
+   "n": 410,
+   "bytes": 61282,
+   "gzipBytes": 12070
+  },
+  {
+   "en": "Jashore",
+   "bn": "যশোর",
+   "div": "Khulna",
+   "divBn": "খুলনা",
+   "file": "jashore.json",
+   "n": 563,
+   "bytes": 85550,
+   "gzipBytes": 15037
+  },
+  {
+   "en": "Jhalakathi",
+   "bn": "ঝালকাঠি",
+   "div": "Barishal",
+   "divBn": "বরিশাল",
+   "file": "jhalakathi.json",
+   "n": 204,
+   "bytes": 32444,
+   "gzipBytes": 6060
+  },
+  {
+   "en": "Jhenaidah",
+   "bn": "ঝিনাইদহ",
+   "div": "Khulna",
+   "divBn": "খুলনা",
+   "file": "jhenaidah.json",
+   "n": 315,
+   "bytes": 48658,
+   "gzipBytes": 8898
+  },
+  {
+   "en": "Joypurhat",
+   "bn": "জয়পুরহাট",
+   "div": "Rajshahi",
+   "divBn": "রাজশাহী",
+   "file": "joypurhat.json",
+   "n": 172,
+   "bytes": 23884,
+   "gzipBytes": 4749
+  },
+  {
+   "en": "Khagrachhari",
+   "bn": "খাগড়াছড়ি",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "khagrachhari.json",
+   "n": 141,
+   "bytes": 19825,
+   "gzipBytes": 3828
+  },
+  {
+   "en": "Khulna",
+   "bn": "খুলনা",
+   "div": "Khulna",
+   "divBn": "খুলনা",
+   "file": "khulna.json",
+   "n": 442,
+   "bytes": 68301,
+   "gzipBytes": 12863
+  },
+  {
+   "en": "Kishoreganj",
+   "bn": "কিশোরগঞ্জ",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "kishoreganj.json",
+   "n": 309,
+   "bytes": 44563,
+   "gzipBytes": 8690
+  },
+  {
+   "en": "Kurigram",
+   "bn": "কুড়িগ্রাম",
+   "div": "Rangpur",
+   "divBn": "রংপুর",
+   "file": "kurigram.json",
+   "n": 410,
+   "bytes": 60555,
+   "gzipBytes": 10481
+  },
+  {
+   "en": "Kushtia",
+   "bn": "কুষ্টিয়া",
+   "div": "Khulna",
+   "divBn": "খুলনা",
+   "file": "kushtia.json",
+   "n": 332,
+   "bytes": 48670,
+   "gzipBytes": 8490
+  },
+  {
+   "en": "Lakshmipur",
+   "bn": "লক্ষ্মীপুর",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "lakshmipur.json",
+   "n": 206,
+   "bytes": 30231,
+   "gzipBytes": 6123
+  },
+  {
+   "en": "Lalmonirhat",
+   "bn": "লালমনিরহাট",
+   "div": "Rangpur",
+   "divBn": "রংপুর",
+   "file": "lalmonirhat.json",
+   "n": 240,
+   "bytes": 36728,
+   "gzipBytes": 7137
+  },
+  {
+   "en": "Madaripur",
+   "bn": "মাদারীপুর",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "madaripur.json",
+   "n": 186,
+   "bytes": 27814,
+   "gzipBytes": 6103
+  },
+  {
+   "en": "Magura",
+   "bn": "মাগুরা",
+   "div": "Khulna",
+   "divBn": "খুলনা",
+   "file": "magura.json",
+   "n": 184,
+   "bytes": 28401,
+   "gzipBytes": 5414
+  },
+  {
+   "en": "Manikganj",
+   "bn": "মানিকগঞ্জ",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "manikganj.json",
+   "n": 187,
+   "bytes": 27057,
+   "gzipBytes": 5833
+  },
+  {
+   "en": "Meherpur",
+   "bn": "মেহেরপুর",
+   "div": "Khulna",
+   "divBn": "খুলনা",
+   "file": "meherpur.json",
+   "n": 133,
+   "bytes": 19169,
+   "gzipBytes": 3502
+  },
+  {
+   "en": "Moulvibazar",
+   "bn": "মৌলভীবাজার",
+   "div": "Sylhet",
+   "divBn": "সিলেট",
+   "file": "moulvibazar.json",
+   "n": 237,
+   "bytes": 33522,
+   "gzipBytes": 7007
+  },
+  {
+   "en": "Munshiganj",
+   "bn": "মুন্সিগঞ্জ",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "munshiganj.json",
+   "n": 145,
+   "bytes": 21390,
+   "gzipBytes": 4738
+  },
+  {
+   "en": "Mymensingh",
+   "bn": "ময়মনসিংহ",
+   "div": "Mymensingh",
+   "divBn": "ময়মনসিংহ",
+   "file": "mymensingh.json",
+   "n": 698,
+   "bytes": 97222,
+   "gzipBytes": 17893
+  },
+  {
+   "en": "Naogaon",
+   "bn": "নওগাঁ",
+   "div": "Rajshahi",
+   "divBn": "রাজশাহী",
+   "file": "naogaon.json",
+   "n": 477,
+   "bytes": 65076,
+   "gzipBytes": 11823
+  },
+  {
+   "en": "Narail",
+   "bn": "নড়াইল",
+   "div": "Khulna",
+   "divBn": "খুলনা",
+   "file": "narail.json",
+   "n": 137,
+   "bytes": 20966,
+   "gzipBytes": 4334
+  },
+  {
+   "en": "Narayanganj",
+   "bn": "নারায়ণগঞ্জ",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "narayanganj.json",
+   "n": 277,
+   "bytes": 37959,
+   "gzipBytes": 8162
+  },
+  {
+   "en": "Narsingdi",
+   "bn": "নরসিংদী",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "narsingdi.json",
+   "n": 307,
+   "bytes": 43844,
+   "gzipBytes": 8962
+  },
+  {
+   "en": "Natore",
+   "bn": "নাটোর",
+   "div": "Rajshahi",
+   "divBn": "রাজশাহী",
+   "file": "natore.json",
+   "n": 329,
+   "bytes": 44845,
+   "gzipBytes": 8484
+  },
+  {
+   "en": "Netrokona",
+   "bn": "নেত্রকোণা",
+   "div": "Mymensingh",
+   "divBn": "ময়মনসিংহ",
+   "file": "netrokona.json",
+   "n": 297,
+   "bytes": 41528,
+   "gzipBytes": 8441
+  },
+  {
+   "en": "Nilphamari",
+   "bn": "নীলফামারী",
+   "div": "Rangpur",
+   "divBn": "রংপুর",
+   "file": "nilphamari.json",
+   "n": 339,
+   "bytes": 53357,
+   "gzipBytes": 9311
+  },
+  {
+   "en": "Noakhali",
+   "bn": "নোয়াখালী",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "noakhali.json",
+   "n": 359,
+   "bytes": 50092,
+   "gzipBytes": 9835
+  },
+  {
+   "en": "Pabna",
+   "bn": "পাবনা",
+   "div": "Rajshahi",
+   "divBn": "রাজশাহী",
+   "file": "pabna.json",
+   "n": 363,
+   "bytes": 52828,
+   "gzipBytes": 10311
+  },
+  {
+   "en": "Panchagarh",
+   "bn": "পঞ্চগড়",
+   "div": "Rangpur",
+   "divBn": "রংপুর",
+   "file": "panchagarh.json",
+   "n": 309,
+   "bytes": 46381,
+   "gzipBytes": 8173
+  },
+  {
+   "en": "Patuakhali",
+   "bn": "পটুয়াখালী",
+   "div": "Barishal",
+   "divBn": "বরিশাল",
+   "file": "patuakhali.json",
+   "n": 318,
+   "bytes": 50005,
+   "gzipBytes": 9087
+  },
+  {
+   "en": "Pirojpur",
+   "bn": "পিরোজপুর",
+   "div": "Barishal",
+   "divBn": "বরিশাল",
+   "file": "pirojpur.json",
+   "n": 283,
+   "bytes": 47414,
+   "gzipBytes": 8415
+  },
+  {
+   "en": "Rajbari",
+   "bn": "রাজবাড়ী",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "rajbari.json",
+   "n": 162,
+   "bytes": 23127,
+   "gzipBytes": 4776
+  },
+  {
+   "en": "Rajshahi",
+   "bn": "রাজশাহী",
+   "div": "Rajshahi",
+   "divBn": "রাজশাহী",
+   "file": "rajshahi.json",
+   "n": 606,
+   "bytes": 79537,
+   "gzipBytes": 13954
+  },
+  {
+   "en": "Rangamati",
+   "bn": "রাঙ্গামাটি",
+   "div": "Chattogram",
+   "divBn": "চট্টগ্রাম",
+   "file": "rangamati.json",
+   "n": 175,
+   "bytes": 25755,
+   "gzipBytes": 4959
+  },
+  {
+   "en": "Rangpur",
+   "bn": "রংপুর",
+   "div": "Rangpur",
+   "divBn": "রংপুর",
+   "file": "rangpur.json",
+   "n": 547,
+   "bytes": 77946,
+   "gzipBytes": 13706
+  },
+  {
+   "en": "Satkhira",
+   "bn": "সাতক্ষীরা",
+   "div": "Khulna",
+   "divBn": "খুলনা",
+   "file": "satkhira.json",
+   "n": 341,
+   "bytes": 52985,
+   "gzipBytes": 10058
+  },
+  {
+   "en": "Shariatpur",
+   "bn": "শরীয়তপুর",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "shariatpur.json",
+   "n": 141,
+   "bytes": 20785,
+   "gzipBytes": 4700
+  },
+  {
+   "en": "Sherpur",
+   "bn": "শেরপুর",
+   "div": "Mymensingh",
+   "divBn": "ময়মনসিংহ",
+   "file": "sherpur.json",
+   "n": 206,
+   "bytes": 28513,
+   "gzipBytes": 5792
+  },
+  {
+   "en": "Sirajganj",
+   "bn": "সিরাজগঞ্জ",
+   "div": "Rajshahi",
+   "divBn": "রাজশাহী",
+   "file": "sirajganj.json",
+   "n": 420,
+   "bytes": 61108,
+   "gzipBytes": 11890
+  },
+  {
+   "en": "Sunamganj",
+   "bn": "সুনামগঞ্জ",
+   "div": "Sylhet",
+   "divBn": "সিলেট",
+   "file": "sunamganj.json",
+   "n": 285,
+   "bytes": 41187,
+   "gzipBytes": 8169
+  },
+  {
+   "en": "Sylhet",
+   "bn": "সিলেট",
+   "div": "Sylhet",
+   "divBn": "সিলেট",
+   "file": "sylhet.json",
+   "n": 451,
+   "bytes": 64722,
+   "gzipBytes": 12734
+  },
+  {
+   "en": "Tangail",
+   "bn": "টাঙ্গাইল",
+   "div": "Dhaka",
+   "divBn": "ঢাকা",
+   "file": "tangail.json",
+   "n": 565,
+   "bytes": 82442,
+   "gzipBytes": 15997
+  },
+  {
+   "en": "Thakurgaon",
+   "bn": "ঠাকুরগাঁও",
+   "div": "Rangpur",
+   "divBn": "রংপুর",
+   "file": "thakurgaon.json",
+   "n": 411,
+   "bytes": 57796,
+   "gzipBytes": 9763
+  },
+  {
+   "en": null,
+   "bn": null,
+   "div": null,
+   "divBn": null,
+   "file": "unknown.json",
+   "n": 169,
+   "bytes": 9403,
+   "gzipBytes": 2816
+  }
+ ]
+}
