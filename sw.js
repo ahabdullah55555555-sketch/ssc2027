@@ -10,7 +10,8 @@
 /* CACHE v39: update delivery — new SW installs on next open so the update bar fires (v3.15.70); activate re-heals index.html from network. */
 /* CACHE v40: version-check fetches (?vercheck=1) bypass the 4s cache race so the update bar reads the real latest index.html (v3.15.71). */
 /* CACHE v41: school picker data (schools/*.json) loads on demand, network-first + cached after first load; Edit Profile rework (v3.15.73). */
-const CACHE='agradia-cache-v42',FONTS='agradia-fonts',FB='agradia-firebase-v1';
+/* CACHE v43: OFFLINE FIX — activate deletes old caches ONLY after verifying ESSENTIAL files are in the new cache (a failed heal on weak data used to wipe the only offline copy → ERR_FAILED); install retries ESSENTIAL 3x; navigations fall back to a small offline page instead of Response.error(). */
+const CACHE='agradia-cache-v43',FONTS='agradia-fonts',FB='agradia-firebase-v1';
 const FB_FILES=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js'];
 const ESSENTIAL=['./','./index.html','./manifest.json','./workout.js','./workout.css'];
 const FILES=['./','./index.html','./manifest.json','./habit-icons.svg','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./notif-icon.svg','./workout.js','./workout.css','./dicebear-core.mjs','./avataaars.json','./qrcode-generator.js','./fonts/hind-siliguri-400-bengali.woff2','./fonts/hind-siliguri-400-latin.woff2','./fonts/hind-siliguri-500-bengali.woff2','./fonts/hind-siliguri-500-latin.woff2','./fonts/hind-siliguri-600-bengali.woff2','./fonts/hind-siliguri-600-latin.woff2','./fonts/hind-siliguri-700-bengali.woff2','./fonts/hind-siliguri-700-latin.woff2','./fonts/sora-600-latin.woff2','./fonts/sora-700-latin.woff2','./fonts/poppins-400-latin.woff2','./fonts/poppins-500-latin.woff2','./fonts/poppins-600-latin.woff2','./fonts/poppins-700-latin.woff2','./fonts/anton-400-latin.woff2','./fonts/archivo-black-400-latin.woff2'];
@@ -22,7 +23,7 @@ function cacheAll(){
   return caches.open(CACHE).then(function(c){
     return Promise.all(FILES.map(function(u){
       done.total++;
-      return addRetry(c,u,ESSENTIAL.indexOf(u)>=0?2:1).then(function(ok){if(ok)done.ok++});
+      return addRetry(c,u,ESSENTIAL.indexOf(u)>=0?3:1).then(function(ok){if(ok)done.ok++});
     }));
   }).then(function(){
     return caches.open(FB).then(function(c){
@@ -70,7 +71,13 @@ self.addEventListener('activate',e=>{e.waitUntil(
       return Promise.all(FB_FILES.map(function(u){return healOne(fc,u)}));
     });
   }).then(function(){
-    return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE&&k!==FONTS&&k!==FB}).map(function(k){return caches.delete(k)}))});
+    return caches.open(CACHE).then(function(c){
+      return Promise.all(ESSENTIAL.map(function(u){return c.match(u,{ignoreSearch:true}).then(function(h){return !!h})})).then(function(flags){
+        var complete=flags.every(function(f){return f});
+        if(!complete)return false;
+        return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE&&k!==FONTS&&k!==FB}).map(function(k){return caches.delete(k)}))});
+      });
+    });
   }).then(function(){return self.clients.claim()})
 )});
 self.addEventListener('message',e=>{
@@ -85,6 +92,7 @@ self.addEventListener('message',e=>{
 });
 function fromNet(req){return fetch(req,{cache:'no-cache'}).then(function(r){if(!r||!r.ok)throw new Error('net '+((r&&r.status)||'none'));var c=r.clone();caches.open(CACHE).then(function(x){x.put(req,c)});return r})}
 function navFallback(){return caches.match('./index.html').then(function(h){if(h)return h;return caches.match('./')})}
+function offlinePage(){return new Response('<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agradia</title><style>body{font-family:sans-serif;background:#0E1621;color:#E8EEF5;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;margin:0;padding:24px}button{background:#145DA0;color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:16px}</style></head><body><div><h2>অফলাইনে আছো</h2><p>নেট নেই, তাই অ্যাপের সেভ করা কপিটা খুলতে পারিনি। নেট এলে আবার চেষ্টা করো।</p><button onclick="location.reload()">আবার চেষ্টা করো</button></div></body></html>',{headers:{'Content-Type':'text/html;charset=utf-8'}})}
 self.addEventListener('fetch',e=>{
   const req=e.request;
   if(req.method!=='GET')return;
@@ -108,7 +116,7 @@ self.addEventListener('fetch',e=>{
   if(u.origin!==location.origin)return;
   /* Navigations (index.html): network-first with cache fallback and NO 4s cache race — a refresh must load the new version when online (v3.15.47). */
   if(req.mode==='navigate'){
-    e.respondWith(fromNet(req).catch(()=>caches.match(req,{ignoreSearch:true}).then(h=>h||navFallback()).then(h=>h||Response.error())));
+    e.respondWith(fromNet(req).catch(()=>caches.match(req,{ignoreSearch:true}).then(h=>h||navFallback()).then(h=>h||offlinePage())));
     return;
   }
   /* Version check (?vercheck=1): NO cache race — the update check must read the real latest index.html, not the cached copy (v3.15.71). Network with a 12s deadline, cache only on failure. */
@@ -123,7 +131,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith(new Promise(res=>{
     let done=false;
     const t=setTimeout(()=>{caches.match(req,{ignoreSearch:true}).then(h=>{if(h&&!done){done=true;res(h)}})},4000);
-    fromNet(req).then(r=>{if(!done){done=true;clearTimeout(t);res(r)}}).catch(()=>{clearTimeout(t);if(!done){done=true;caches.match(req,{ignoreSearch:true}).then(h=>{if(h){res(h)}else if(req.mode==='navigate'){navFallback().then(function(h2){res(h2||Response.error())})}else{res(Response.error())}})}})
+    fromNet(req).then(r=>{if(!done){done=true;clearTimeout(t);res(r)}}).catch(()=>{clearTimeout(t);if(!done){done=true;caches.match(req,{ignoreSearch:true}).then(h=>{if(h){res(h)}else if(req.mode==='navigate'){navFallback().then(function(h2){res(h2||offlinePage())})}else{res(Response.error())}})}})
   }));
 });
 
