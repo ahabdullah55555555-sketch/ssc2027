@@ -142,7 +142,7 @@ button:disabled{opacity:.4}
 
 .task.tcard .box{margin-top:2px;border:2px solid var(--sc)}
 button.tt{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
-button.box{padding:0;cursor:pointer}
+button.box{flex:none;width:24px;height:24px;min-height:0;margin-top:2px;padding:0;background:var(--soft2);border:2px solid var(--sc);border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .task.tcard button.box.on{background:var(--sc)}
 .task.tcard button.box.on:after{content:"";width:7px;height:13px;border:solid var(--scfg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .task.tcard.done .tx .tt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--sc);text-decoration-thickness:2px}
@@ -1191,7 +1191,7 @@ window.I18N_PAT.push(
 <script src="./qrcode-generator.js" defer></script>
 <script>
 "use strict";
-var APP_VERSION='3.15.82',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
+var APP_VERSION='3.15.83',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
 var SUBJ=[];
 var FS={xs:[0.8,'Very small'],s:[0.88,'Small'],ls:[0.92,'Lower medium'],m:[0.95,'Medium'],um:[1.05,'Upper medium'],l:[1.15,'Large'],xl:[1.3,'Very large']};
 var DRE=/^\d{4}-\d{2}-\d{2}$/;
@@ -2296,7 +2296,7 @@ function subjDisp(n){return n}
    Math', 'Higher Mathematics', 'উচ্চতর গণিত'). Normalise to ONE canonical
    name (the SUBJCAT English name) at render time only — stored data is
    never rewritten, so the legend, pie and subject rows can never split. */
-var SUBJ_ALIAS={'HM':'Higher Mathematics','Higher Math':'Higher Mathematics'};
+var SUBJ_ALIAS={'HM':'Higher Mathematics','Higher Math':'Higher Mathematics','BGS':'Bangladesh & Global Studies','Bangla 1st':'Bangla 1st Paper','Bangla 2nd':'Bangla 2nd Paper','English 1st':'English 1st Paper','English 2nd':'English 2nd Paper','General Math':'Mathematics','সাধারণ গণিত':'Mathematics','ইসলাম ও নৈতিক শিক্ষা':'Islam','ভাষা লেখা':'Language'};
 function canonSubj(n){if(!n)return n;if(SUBJ_ALIAS[n])return SUBJ_ALIAS[n];try{for(var i=0;i<SUBJCAT.length;i++){if(SUBJCAT[i][0]===n||SUBJCAT[i][1]===n)return SUBJCAT[i][0]}}catch(e){}return n}
 var subjMenu='',notifSel={},spSel={},notifSelMode=false,notifMenuOpen=false,notifLpTimer=0,notifLpRow='',notifLpX=0,notifLpY=0,notifExpId='';
 function profileComplete(){try{return !!(state.prefs.name&&state.prefs.username&&state.prefs.school&&state.prefs.avatar&&coverSrc())}catch(e){return false}}
@@ -3390,7 +3390,7 @@ function subjTargetDlg(n){var bn=state.prefs.lang==='bn';var cur=(state.prefs.su
 function recSubjects(){
   var tot={},rep={},all=0,tm=0,h='';state.sessions.forEach(function(x){var cn=canonSubj(x.subj);tot[cn]=(tot[cn]||0)+x.mins;if(!rep[cn])rep[cn]=x.subj;all+=x.mins});Object.keys(state.time).forEach(function(k){tm+=logged(k)});
   var names=[];SUBJ.forEach(function(s){var cn=canonSubj(s);if(cn&&names.indexOf(cn)<0)names.push(cn);if(cn&&!rep[cn])rep[cn]=s});Object.keys(tot).forEach(function(n){if(n&&names.indexOf(n)<0)names.push(n)});
-  var td0=today(),tbs={};state.sessions.forEach(function(x){if(x.date===td0)tbs[canonSubj(x.subj)]=(tbs[canonSubj(x.subj)]||0)+x.mins});var inSubj={};SUBJ.forEach(function(s){inSubj[canonSubj(s)]=1});var rows=names.map(function(n){return{n:n,v:tot[n]||0,c:subjColor(rep[n]||n),pick:true,inList:!!inSubj[n]}});
+  var td0=today(),tbs={};state.sessions.forEach(function(x){if(x.date===td0)tbs[canonSubj(x.subj)]=(tbs[canonSubj(x.subj)]||0)+x.mins});var inSubj={};SUBJ.forEach(function(s){inSubj[canonSubj(s)]=1});var rows=names.map(function(n){return{n:n,v:tot[n]||0,c:subjColor(n),pick:true,inList:!!inSubj[n]}});
   if(tot['']>0)rows.push({n:'Other',v:tot[''],c:subjColor('Other'),pick:false});
   var un=Math.max(0,tm-all);if(un>0)rows.push({n:'Not assigned',v:un,c:'var(--neon)',pick:false});
   var mx=1;rows.forEach(function(r){mx=Math.max(mx,r.v)});
@@ -4635,10 +4635,8 @@ document.addEventListener('click',function(e){
   if(D.delmis)return confirmBox(__L('Delete this mistake?','এই ভুলটি মুছবেন?'),'',__L('Delete','মুছুন'),true).then(function(ok){if(ok){tombstone('mistake',D.delmis);state.mistakes=state.mistakes.filter(function(m){return m.id!==D.delmis});save();render(true)}});
   if(D.delsess)return delSession(D.delsess);
   if(D.editsess){var es=state.sessions.filter(function(x){return x.id===D.editsess})[0];if(es)recDlg(es.date,es);return}
-  if(D.plantick){var pt=null;R().tasks.forEach(function(x){if(x.id===D.id)pt=x});if(pt){if(state.done[pt.id])delete state.done[pt.id];else state.done[pt.id]=true;save();render(true)}return}
-  if(D.plandetail){var pd=null;R().tasks.forEach(function(x){if(x.id===D.id)pd=x});if(pd)openPlanDetail(pd);return}
   if(D.plancodego){var inp=document.getElementById('plancode');var v=inp?String(inp.value||'').trim():'';if(v.length<4){toast(__L('Code must be at least 4 digits.','কোড কমপক্ষে ৪ সংখ্যার হতে হবে।'));return}if(!state.prefs.planCodeHash){state.prefs.planCodeHash=planHash(v);state.prefs.planSpecial=true;save();closeGenSheet();render(true);toast(__L('Special unlocked.','Special চালু হয়েছে।'));return}if(planHash(v)===state.prefs.planCodeHash){state.prefs.planSpecial=true;save();closeGenSheet();render(true);toast(__L('Special unlocked.','Special চালু হয়েছে।'))}else{toast(__L('Wrong code.','ভুল কোড।'))}return}
-  if(D.schautoon){state.prefs.schAuto=true;state.prefs.schAutoAsked=true;save();render(true);return}if(D.schautooff){state.prefs.schAuto=false;state.prefs.schAutoAsked=true;save();render(true);return}
+  
   if(D.schtick){var sd=D.schdate||schDate||today();if(D.schtick.indexOf('auto:')===0){schToggleAutoTick(D.schtick);return}var arr=schItems(sd),si=arr.filter(function(x){return x.id===D.schtick})[0];if(si){si.done=!si.done;save();render(true);}return;}if(D.schitem){if(Date.now()<schPinchSuppressUntil)return;if(D.schitem.indexOf('auto:')===0){schToggleAutoTick(D.schitem);return}var sd=schDate||today(),si=schItems(sd).filter(function(x){return x.id===D.schitem})[0];if(si)schDlg(sd,si);return}
   if(D.delnote){var dn=D.delnote.split('|');var nn=null;if(state.dayNotes&&state.dayNotes[dn[0]])nn=state.dayNotes[dn[0]].filter(function(n){return n.id===dn[1]})[0];return confirmBox(__L('Delete this note?','এই নোটটি মুছবেন?'),nn?nn.text.slice(0,80):'','Delete',true).then(function(ok){if(ok&&state.dayNotes&&state.dayNotes[dn[0]]){tombstone('note',dn[1]);state.dayNotes[dn[0]]=state.dayNotes[dn[0]].filter(function(n){return n.id!==dn[1]});if(!state.dayNotes[dn[0]].length)delete state.dayNotes[dn[0]];save();render(true)}})}
   var id=D.id;
@@ -4660,7 +4658,7 @@ document.addEventListener('click',function(e){
     case'discardedit':discardEditSession();break;
     case'addtasktoday':taskForm(null,today());break;
     case'recchip':var _rm=document.querySelector('.modal');if(!_rm)break;if(D.m){var _cm=+D.m;var _mm=_rm.querySelector('#rcm');if(_mm)_mm.value=_cm;var _cs=_rm.querySelectorAll('[data-act="recchip"]');for(var _ci=0;_ci<_cs.length;_ci++)_cs[_ci].classList.toggle('on',+_cs[_ci].dataset.m===_cm);}break;
-    case'taskmenu':(function(){var _t=null;R().tasks.forEach(function(x){if(x.id===id)_t=x});if(!_t)return;sheetMenu(_t.text,null,[{l:__L('Edit','এডিট'),v:'edit'},{l:__L('Delete','মুছুন'),v:'del',danger:true}],function(v){if(v==='edit')taskForm(_t);else if(v==='del')delTasks([id])})})();break;case'edittask':taskForm(R().tasks.filter(function(t){return t.id===id})[0]);break;case'deltask':delTasks([id]);break;
+    case'plantick':(function(){var _t=null;R().tasks.forEach(function(x){if(x.id===id)_t=x});if(_t){if(state.done[_t.id])delete state.done[_t.id];else state.done[_t.id]=true;save();render(true)}})();break;case'plandetail':(function(){var _t=null;R().tasks.forEach(function(x){if(x.id===id)_t=x});if(_t)openPlanDetail(_t)})();break;case'schautoon':state.prefs.schAuto=true;state.prefs.schAutoAsked=true;save();render(true);break;case'schautooff':state.prefs.schAuto=false;state.prefs.schAutoAsked=true;save();render(true);break;case'taskmenu':(function(){var _t=null;R().tasks.forEach(function(x){if(x.id===id)_t=x});if(!_t)return;sheetMenu(_t.text,null,[{l:__L('Edit','এডিট'),v:'edit'},{l:__L('Delete','মুছুন'),v:'del',danger:true}],function(v){if(v==='edit')taskForm(_t);else if(v==='del')delTasks([id])})})();break;case'edittask':taskForm(R().tasks.filter(function(t){return t.id===id})[0]);break;case'deltask':delTasks([id]);break;
     case'up':nudge(id,-1);break;case'dn':nudge(id,1);break;
     case'dayinfo':dayDlg(curDate());break;
     case'adddate':dayDlg(null);break;
