@@ -1192,7 +1192,7 @@ window.I18N_PAT.push(
 <script src="./qrcode-generator.js" defer></script>
 <script>
 "use strict";
-var APP_VERSION='3.15.86',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
+var APP_VERSION='3.15.87',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
 var SUBJ=[];
 var FS={xs:[0.8,'Very small'],s:[0.88,'Small'],ls:[0.92,'Lower medium'],m:[0.95,'Medium'],um:[1.05,'Upper medium'],l:[1.15,'Large'],xl:[1.3,'Very large']};
 var DRE=/^\d{4}-\d{2}-\d{2}$/;
@@ -5664,23 +5664,62 @@ function aiDayFromText(q){
   if(md2){ var yy=md2[3]?+md2[3]:pd(todayIso).getFullYear(); if(yy<100) yy+=2000; return yy+'-'+('0'+md2[2]).slice(-2)+'-'+('0'+md2[1]).slice(-2); }
   return null;
 }
-function aiColorCmd(text){
-  var m=/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/.exec(text||'');
-  if(!m) return null;
-  var hex='#'+m[1].toUpperCase();
-  if(hex.length===4) hex='#'+hex[1]+hex[1]+hex[2]+hex[2]+hex[3]+hex[3];
-  var low=String(text).toLowerCase(), best=null;
+function aiColorNames(){
   var names=[];
   (state.subjects||[]).forEach(function(s){names.push(s)});
-  Object.keys(SUBJ_ALIAS).forEach(function(k){names.push(k)});
+  Object.keys(SUBJ_ALIAS).forEach(function(k){names.push(k);names.push(SUBJ_ALIAS[k])});
   SUBJCAT.forEach(function(c){names.push(c[0]);names.push(c[1])});
+  return names;
+}
+function aiColorHex(m){ var hex='#'+m[1].toUpperCase(); if(hex.length===4) hex='#'+hex[1]+hex[1]+hex[2]+hex[2]+hex[3]+hex[3]; return hex; }
+function aiColorBestName(line, names){
+  var low=String(line).toLowerCase(), best=null;
   names.forEach(function(n){
     if(!n) return;
-    if(low.indexOf(String(n).toLowerCase())>-1){ if(!best||n.length>best.length) best=n; }
+    if(low.indexOf(String(n).toLowerCase())>-1){ if(!best||String(n).length>best.length) best=n; }
   });
-  if(!best) return null;
-  return {subj:canonSubj(best), hex:hex};
+  return best;
 }
+function aiColorNearestName(before, names){
+  var low=String(before).toLowerCase(), best=null, bestEnd=-1;
+  names.forEach(function(n){
+    if(!n) return;
+    var nl=String(n).toLowerCase();
+    var ix=low.lastIndexOf(nl);
+    if(ix>-1){ var end=ix+nl.length; if(end>bestEnd||(end===bestEnd&&nl.length>(best?String(best).length:0))){ best=n; bestEnd=end; } }
+  });
+  return best;
+}
+function aiColorListFrom(text){
+  var out={pairs:[], skipped:[]};
+  var names=aiColorNames();
+  function addPair(name, hex){
+    var subj=canonSubj(name);
+    for(var i=0;i<out.pairs.length;i++){ if(out.pairs[i].subj===subj){ out.pairs[i].hex=hex; return; } }
+    out.pairs.push({subj:subj, hex:hex});
+  }
+  function scanRange(t){
+    var re=/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g, mm;
+    while((mm=re.exec(t))){
+      var nm=aiColorNearestName(t.slice(0, mm.index), names);
+      if(nm) addPair(nm, aiColorHex(mm));
+      else out.skipped.push(t.slice(Math.max(0,mm.index-24), mm.index+8).trim());
+    }
+  }
+  var lines=String(text||'').split(/\r?\n/);
+  lines.forEach(function(ln){
+    var hm=ln.match(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g);
+    if(!hm) return;
+    if(hm.length===1){
+      var m=/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/.exec(ln);
+      var nm=aiColorBestName(ln, names);
+      if(nm) addPair(nm, aiColorHex(m));
+      else out.skipped.push(ln.trim().slice(0,40));
+    } else scanRange(ln);
+  });
+  return out;
+}
+function aiColorCmd(text){ var r=aiColorListFrom(text); return r.pairs.length?r.pairs[0]:null; }
 function aiSend(){
   var inp=document.getElementById('aiInput'); if(!inp) return;
   var q=inp.value.trim(); if(!q||aiBusy) return;
@@ -5697,11 +5736,21 @@ function aiSend(){
   else { aiAppendHtml(aiUserHtml({content:q}, true)); }
   aiAnchorOn=true; aiAnchorTop(); // question pinned at top, answer grows downward
   setTimeout(function(){ if(aiAnchorOn&&tab==='aichat') aiAnchorTop(); }, 350); // re-anchor after the keyboard finishes closing
-  var cc=aiColorCmd(q);
-  if(cc){
-    state.prefs.subjColors[cc.subj]=cc.hex; save();
+  var clr=aiColorListFrom(q);
+  if(!clr.pairs.length && /রং|রঙ|colour|color|বদল|change|চেঞ্জ|হেক্স|hex/i.test(q)){
+    for(var pi=c.msgs.length-2; pi>=0; pi--){
+      if(c.msgs[pi]&&c.msgs[pi].role==='user'){ var pr=aiColorListFrom(c.msgs[pi].content); if(pr.pairs.length){ clr=pr; break; } }
+    }
+  }
+  if(clr.pairs.length){
+    clr.pairs.forEach(function(p){ state.prefs.subjColors[p.subj]=p.hex; });
+    save();
     var cix=c.msgs.length;
-    c.msgs.push({role:'assistant', content:(aiBn()?'ঠিক আছে, ':'OK, ')+subjDisp(cc.subj)+(aiBn()?'-র রং ':' color set to ')+cc.hex+(aiBn()?' করে দিলাম।':'')});
+    var ctxt;
+    if(clr.pairs.length===1){ var p0=clr.pairs[0]; ctxt=(aiBn()?'ঠিক আছে, ':'OK, ')+subjDisp(p0.subj)+(aiBn()?'-র রং ':' color set to ')+p0.hex+(aiBn()?' করে দিলাম।':''); }
+    else { ctxt=(aiBn()?'ঠিক আছে, ':'OK, ')+(aiBn()?bnDg(clr.pairs.length):clr.pairs.length)+(aiBn()?'টা সাবজেক্টের রং বদলে দিলাম: ':' subject colors changed: ')+clr.pairs.map(function(p){ return subjDisp(p.subj)+' '+p.hex; }).join(', '); }
+    if(clr.skipped.length) ctxt+=(aiBn()?' — বুঝতে পারিনি: ':' — could not apply: ')+clr.skipped.join(', ');
+    c.msgs.push({role:'assistant', content:ctxt});
     aiSaveChats();
     aiAppendHtml(aiMsgHtml(c.msgs[cix], cix, true));
     return;
