@@ -586,6 +586,7 @@ html[data-mono="1"] .ottorow img,html[data-mono="1"] #ottotoast img,html[data-mo
 .ai-comp input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;padding:9px 4px;outline:none}
 .ai-comp input::placeholder{color:var(--muted)}
 .ai-mic-btn{width:40px;height:40px;min-height:40px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;border-radius:50%;padding:0;flex:none}
+#aiview #aiMicBtn{display:none!important} /* voice-to-text hidden for now (4 Dec order) — delete this line to bring the mic back; voice code untouched */
 .ai-send-btn{width:42px;height:42px;min-height:42px;border:0;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;padding:0;flex:none;opacity:.38;pointer-events:none;transition:opacity .15s ease}
 .ai-send-btn.ready{opacity:1;pointer-events:auto}
 .ai-recbar{display:flex;flex-direction:column;align-items:stretch;gap:0;background:var(--card);border:1px solid var(--hair);border-radius:26px;padding:6px;box-shadow:var(--cardsh);min-height:54px}
@@ -1191,7 +1192,7 @@ window.I18N_PAT.push(
 <script src="./qrcode-generator.js" defer></script>
 <script>
 "use strict";
-var APP_VERSION='3.15.85',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
+var APP_VERSION='3.15.86',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
 var SUBJ=[];
 var FS={xs:[0.8,'Very small'],s:[0.88,'Small'],ls:[0.92,'Lower medium'],m:[0.95,'Medium'],um:[1.05,'Upper medium'],l:[1.15,'Large'],xl:[1.3,'Very large']};
 var DRE=/^\d{4}-\d{2}-\d{2}$/;
@@ -5006,7 +5007,17 @@ var AI_MODELS = {
 };
 function aiModelKey(){ var m=state.prefs.aiModel; return AI_MODELS[m]?m:'uranium'; }
 function aiBn(){ return state.prefs.aiLang!=='en'; }
-function aiDetectLang(t){ return /[\u0980-\u09FF]/.test(String(t||''))?'bn':'en'; }
+var AI_BNGL_STRONG=['ami','tumi','tui','kemon','kivabe','keno','koro','korbo','korchi','chai','dao','bolo','bhalo','ajke','kalke','ekhon','kothay','kobe','amar','tomar','achi','acho','parbo','jabo','ashbo','shobai','bujhi','janina','ki'];
+var AI_BNGL_WORDS=['tor','ekta','konta','koto','kokhon','na','hobe','hoyeche','chilo','thakbe','dibo','nibo','porbo','likhbo','shikhbo','korlam','holo','shob','mane','thik','jodi','tahole','kintu','bhai','ache','korbe','korben','korte','hote','hocche','thako','thak','dekh','shuno','amake','tomake','korechi','korecho','khabo','ghumabo','ashbe','jabe','parbe','parlam','korli','korle'];
+function aiDetectLang(t){
+  var s=String(t||'');
+  if(/[\u0980-\u09FF]/.test(s)) return 'bn';
+  var w=s.toLowerCase().split(/[^a-z]+/).filter(function(x){return x});
+  var strong=0, all=0;
+  w.forEach(function(x){ if(AI_BNGL_STRONG.indexOf(x)>-1) strong++; else if(AI_BNGL_WORDS.indexOf(x)>-1) all++; });
+  if(strong>=1||all>=2) return 'bn';
+  return 'en';
+}
 function aiPersonaText(){
   var p=(typeof state!=='undefined'&&state.prefs)?state.prefs:{};
   var parts=[];
@@ -5540,7 +5551,10 @@ function aiGoBottomShow(){
   try{ if(tab==='aichat'){ var h=document.body.scrollHeight; show=(h-window.innerHeight-window.scrollY>100); } }catch(e){}
   b.classList.toggle('show', show);
 }
-function aiScrollBottom(){ try{ window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'}); }catch(e){ try{ window.scrollTo(0, document.body.scrollHeight); }catch(e2){} } }
+var aiAnchorOn=false, aiProgScroll=false, aiGbRaf=false;
+function aiNearBottom(){ try{ return (document.body.scrollHeight-window.innerHeight-window.scrollY)<=100; }catch(e){ return true; } }
+function aiScrollBottom(smooth){ try{ window.scrollTo({top:document.body.scrollHeight, behavior:smooth?'smooth':'auto'}); }catch(e){ try{ window.scrollTo(0, document.body.scrollHeight); }catch(e2){} } }
+function aiAnchorTop(){ try{ if(tab!=='aichat') return; var w=document.getElementById('aiMsgs'); if(!w) return; var us=w.querySelectorAll('.ai-msg-user'); if(!us.length) return; var el=us[us.length-1]; var hd=document.querySelector('#aiview>div'); var off=(hd&&hd.offsetHeight?hd.offsetHeight:100)+8; var y=el.getBoundingClientRect().top+window.scrollY-off; aiProgScroll=true; window.scrollTo({top:Math.max(0,y), behavior:'auto'}); setTimeout(function(){ aiProgScroll=false; }, 120); }catch(e){} }
 
 /* ---------- the chat screen (Gemini-style) ---------- */
 function vAIChat(){
@@ -5605,7 +5619,7 @@ function aiAppendHtml(html){
   var d=document.createElement('div');
   d.innerHTML=html;
   while(d.firstChild) w.appendChild(d.firstChild);
-  aiScrollBottom();
+  if(aiNearBottom()) aiScrollBottom();
 }
 
 function aiChatTitle(q){ var t=String(q||'').replace(/\s+/g,' ').trim(); if(t.length<=40) return t; var cut=t.slice(0,40); var sp=cut.lastIndexOf(' '); if(sp>15) cut=cut.slice(0,sp); return cut+'\u2026'; }
@@ -5670,6 +5684,7 @@ function aiColorCmd(text){
 function aiSend(){
   var inp=document.getElementById('aiInput'); if(!inp) return;
   var q=inp.value.trim(); if(!q||aiBusy) return;
+  try{ inp.blur(); }catch(e){} // keyboard down the moment the question is sent
   inp.value=''; aiRecDraft=''; aiSRFinal=''; aiSRInterim=''; aiSyncSendBtn();
   aiHideChips();
   var c=aiCurChat(); if(!c) c=aiNewChat();
@@ -5680,6 +5695,8 @@ function aiSend(){
   try{ if(state.prefs.aiMemOn!==false) aiExtractMem(q); }catch(e){}
   if(first){ render(true); }
   else { aiAppendHtml(aiUserHtml({content:q}, true)); }
+  aiAnchorOn=true; aiAnchorTop(); // question pinned at top, answer grows downward
+  setTimeout(function(){ if(aiAnchorOn&&tab==='aichat') aiAnchorTop(); }, 350); // re-anchor after the keyboard finishes closing
   var cc=aiColorCmd(q);
   if(cc){
     state.prefs.subjColors[cc.subj]=cc.hex; save();
@@ -5697,7 +5714,6 @@ function aiAskAndAppend(chat){
   var t0=Date.now();
   var w=document.getElementById('aiMsgs');
   if(w) w.insertAdjacentHTML('beforeend', aiTypingHtml());
-  aiScrollBottom();
   aiAsk(chat).then(function(reply){
     setTimeout(function(){
       aiBusy=false;
@@ -6306,7 +6322,7 @@ if(!window.__aiInit){
       aiCloseMenus(); return;
     }
     if(a==='newchat'){ aiSetDrawer(false); aiChipsGone=false; aiNewChat(); render(true); setTimeout(function(){ var i=document.getElementById('aiInput'); if(i) i.focus(); }, 60); return; }
-    if(a==='aibottom'){ aiScrollBottom(); return; }
+    if(a==='aibottom'){ aiAnchorOn=false; aiScrollBottom(true); return; }
     if(a==='drawer'){ aiSetDrawer(true); return; }
     if(a==='drawerclose'){ aiSetDrawer(false); return; }
     if(a==='gohome'){ aiSetDrawer(false); go('home'); return; }
@@ -6343,9 +6359,8 @@ if(!window.__aiInit){
   });
   document.addEventListener('input', function(e){ if(e.target&&e.target.id==='aiInput'){ aiSyncSendBtn(); aiHideChips(); } });
   document.addEventListener('keydown', function(e){ if(e.target&&e.target.id==='aiInput'&&e.key==='Enter'){ e.preventDefault(); aiSend(); } });
-  document.addEventListener('focusin', function(e){ if(e.target&&e.target.id==='aiInput'){ setTimeout(aiScrollBottom, 250); } });
-  window.addEventListener('scroll', function(){ aiGoBottomShow(); }, {passive:true});
-  if(window.visualViewport){ window.visualViewport.addEventListener('resize', function(){ if(tab!=='aichat') return; var vv=window.visualViewport; var kb=Math.max(0, window.innerHeight - vv.height - (vv.offsetTop||0)); var c=document.getElementById('aiComp'); if(c) c.style.bottom='calc('+(14+kb)+'px + env(safe-area-inset-bottom))'; if(kb>0) aiScrollBottom(); }); }
+  window.addEventListener('scroll', function(){ if(!aiProgScroll) aiAnchorOn=false; if(aiGbRaf) return; aiGbRaf=true; if(window.requestAnimationFrame){ requestAnimationFrame(function(){ aiGbRaf=false; aiGoBottomShow(); }); }else{ aiGbRaf=false; aiGoBottomShow(); } }, {passive:true});
+  if(window.visualViewport){ window.visualViewport.addEventListener('resize', function(){ if(tab!=='aichat') return; var vv=window.visualViewport; var kb=Math.max(0, window.innerHeight - vv.height - (vv.offsetTop||0)); var c=document.getElementById('aiComp'); if(c) c.style.bottom='calc('+(14+kb)+'px + env(safe-area-inset-bottom))'; var gb=document.getElementById('aiGoBottom'); if(gb) gb.style.bottom='calc('+(150+kb)+'px + env(safe-area-inset-bottom))'; if(kb>0){ if(aiNearBottom()) aiScrollBottom(); }else if(aiAnchorOn){ aiAnchorTop(); } }); }
   /* long-press a chat name → Rename / Delete (mouse right-click too) */
   var aiLpTimer=null;
   document.addEventListener('touchstart', function(e){ if(tab!=='aichat') return; var b=e.target.closest?e.target.closest('[data-ai="openchat"]'):null; if(!b) return; var id=b.getAttribute('data-id'); var tt=e.touches&&e.touches[0]?e.touches[0]:null; clearTimeout(aiLpTimer); aiLpTimer=setTimeout(function(){ aiLpTimer=null; aiDrawerCtx(id, tt?tt.clientX:100, tt?tt.clientY:100); }, 550); }, {passive:true});
