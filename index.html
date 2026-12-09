@@ -120,14 +120,80 @@ label.f{color:var(--muted);font-size:15px;display:block;margin-top:6px}
 .tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabs button.on{background:var(--accsoft);color:var(--accent)}
 .tabs button.on svg{stroke:var(--accent)}.tabs[hidden]{display:none}
-/* ---- Center + in bottom nav + its bottom sheet (v3.16.23) ---- */
+/* ---- Center + in bottom nav (v3.16.23) ---- */
 .tabs button.navplus{flex:none;width:62px;height:62px;min-height:62px;border-radius:50%;background:#222B40;border:1px solid rgba(255,255,255,0.18);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.45);margin:-7px 0;transform:translateY(-8px);display:grid;place-items:center;padding:0}
 .tabs button.navplus svg{width:24px;height:24px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .tabs button.navplus:active{transform:translateY(-8px) scale(.92)}
-.navsheet{position:fixed;inset:0;z-index:40;background:rgba(10,14,11,.5);display:flex;align-items:flex-end;justify-content:center}
-.navsheet .nscard{width:100%;max-width:420px;background:var(--bg);color:var(--text);border-radius:22px 22px 0 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom));animation:shup .22s ease-out}
-.navsheet .nscard button{display:flex;align-items:center;gap:12px;width:100%;background:none;color:var(--text);border:0;border-radius:14px;padding:0 12px;min-height:52px;font:inherit;font-size:16px;font-weight:500;cursor:pointer;text-align:left}
-.navsheet .nscard button svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* ---- Plus bottom sheet (v3.16.24) BEGIN ---- */
+/* Supplied plus-sheet.html CSS. Adaptations only: :root vars scoped under
+   .ps-sheet (app :root already defines --line); preview-only * reset and
+   body rules omitted; svg{display:block} scoped to .ps-sheet; margin/padding
+   zeroed on .ps-head h2 / .ps-item p / .ps-close / .ps-item (app has no * reset);
+   z-index:49 added to .ps-backdrop so it dims .tabs (z-index:5). */
+  .ps-sheet{
+    --blue:#6AB0F3; --txt:#F2F5FA; --sub:#8E9AB3;
+    --sheet:#0D121F; --tile:#1A2134; --line:rgba(255,255,255,.10);
+    --tw:94px; --th:56px;
+  
+  }
+
+  /* dim layer */
+  .ps-backdrop{position:fixed;inset:0;z-index:49;background:rgba(3,6,14,.55);backdrop-filter:blur(2px);
+    opacity:0;pointer-events:none;transition:opacity .25s}
+  .ps-backdrop.open{opacity:1;pointer-events:auto}
+
+  /* sheet: 3/4 of screen */
+  .ps-sheet{position:fixed;left:0;right:0;bottom:0;height:75vh;z-index:50;
+    border-radius:26px 26px 0 0;overflow:hidden;color:var(--txt);
+    background:
+      radial-gradient(120% 45% at 50% 0%, rgba(106,176,243,.22) 0%, rgba(106,176,243,.06) 40%, transparent 70%),
+      var(--sheet);
+    border-top:1px solid rgba(106,176,243,.35);
+    box-shadow:0 -1px 0 rgba(255,255,255,.06) inset, 0 -20px 60px rgba(0,0,0,.5);
+    transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+    display:flex;flex-direction:column}
+  .ps-sheet.open{transform:translateY(0)}
+
+  .ps-handle{width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:10px auto 0}
+  .ps-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px}
+  .ps-head h2{font-size:20px;font-weight:700;margin:0}
+  .ps-close{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.08);
+    color:var(--txt);font-size:18px;display:grid;place-items:center;cursor:pointer;margin:0;padding:0}
+  .ps-head-btns{display:flex;align-items:center;gap:8px}
+  .ps-search{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.08);
+    color:var(--txt);display:grid;place-items:center;cursor:pointer;margin:0;padding:0}
+  .ps-searchbar{display:none;padding:8px 16px 0}
+  .ps-searchbar.open{display:block}
+  .ps-searchinput{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--tile);
+    color:var(--txt);font-family:inherit;font-size:15px;padding:0 14px;outline:none}
+  .ps-searchinput::placeholder{color:var(--sub)}
+
+  .ps-body{flex:1;overflow-y:auto;padding:4px 0 24px}
+  .ps-title{font-size:14px;font-weight:700;color:var(--sub);padding:14px 16px 8px}
+
+  /* horizontal scroller, edge fade */
+  .ps-scroll{overflow-x:auto;scrollbar-width:none;padding:0 16px;
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .ps-scroll::-webkit-scrollbar{display:none}
+
+  /* recent cards */
+  .ps-recent{display:flex;gap:10px;width:max-content}
+  .ps-rc{width:178px;height:60px;border-radius:14px;background:var(--tile);border:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;padding:0 10px;cursor:pointer}
+  .ps-rc .ic{width:40px;height:40px;border-radius:10px;background:rgba(106,176,243,.16);display:grid;place-items:center;flex:none}
+  .ps-rc b{display:block;font-size:13px;font-weight:700;white-space:nowrap}
+  .ps-rc span{font-size:11px;color:var(--sub);white-space:nowrap}
+
+  /* 2-row grid that scrolls sideways */
+  .ps-grid{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;
+    grid-auto-columns:var(--tw);gap:12px 8px;width:max-content}
+  .ps-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;background:none;border:none;color:var(--txt);font-family:inherit;margin:0;padding:0}
+  .ps-tile{width:var(--tw);height:var(--th);border-radius:12px;background:var(--tile);border:1px solid var(--line);
+    display:grid;place-items:center;transition:transform .12s}
+  .ps-item:active .ps-tile{transform:scale(.95)}
+  .ps-item p{font-size:11.5px;font-weight:600;white-space:nowrap;text-align:center;margin:0}
+  .ps-sheet svg{display:block}
+/* ---- Plus bottom sheet (v3.16.24) END ---- */
 .toast{position:fixed;left:50%;transform:translateX(-50%);right:auto;max-width:min(420px,calc(100vw - 44px));width:max-content;bottom:calc(98px + env(safe-area-inset-bottom));background:var(--text);color:var(--bg);border-radius:20px;padding:14px 18px;z-index:9;font-weight:500;font-size:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;touch-action:none;cursor:pointer}
 .toast span{flex:1}.toast button{background:var(--bg);color:var(--text);min-height:44px;padding:0 14px}.toast[hidden]{display:none}
 .modal{position:fixed;inset:0;background:rgba(10,14,11,.5);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:8vh 20px;z-index:10}
@@ -880,6 +946,55 @@ small,.sub,.stat span,label.f,.hl,.dlab,.rdnote,.cel-sub,.pill,.chip,.tchip,.tch
 <nav id="navdrawer" aria-label="Menu"></nav>
 
 <button id="tpill" class="tpill-float" type="button" hidden><svg viewBox="0 0 24 24"><path d="M6 3h12 M6 21h12 M7 3c0 5 4 6 5 9-1 3-5 4-5 9 M17 3c0 5-4 6-5 9 1 3 5 4 5 9" style="fill:var(--accsoft);stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="16.5" r="1.4" fill="#FF8A1E" stroke="none"/></svg><span class="tm" id="tpillTime">০০:০০</span><span class="run" id="tpillState">চলছে</span><span class="chev">›</span></button>
+<div class="ps-backdrop" id="psBackdrop" onclick="closePlusSheet()"></div>
+
+<div class="ps-sheet" id="psSheet" role="dialog" aria-label="নতুন কী করবে?">
+  <div class="ps-handle"></div>
+  <div class="ps-head">
+    <h2>নতুন কী করবে?</h2>
+    <div class="ps-head-btns">
+      <button class="ps-search" onclick="psToggleSearch()" aria-label="খুঁজুন"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5FA" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+      <button class="ps-close" onclick="closePlusSheet()" aria-label="বন্ধ">✕</button>
+    </div>
+  </div>
+  <div class="ps-searchbar" id="psSearchbar">
+    <input class="ps-searchinput" id="psSearchInput" type="search" placeholder="খুঁজুন..." oninput="psFilterSearch(this.value)" aria-label="খুঁজুন">
+  </div>
+
+  <div class="ps-body">
+    <!-- সাম্প্রতিক -->
+    <div class="ps-title">সাম্প্রতিক</div>
+    <div class="ps-scroll"><div class="ps-recent"></div></div>
+
+    <!-- পড়া শুরু -->
+    <div class="ps-title">পড়া শুরু</div>
+    <div class="ps-scroll"><div class="ps-grid">
+      <button class="ps-item" data-act="timer"><div class="ps-tile">
+        <svg width="34" height="34" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="3.5"/><path d="M18 4a14 14 0 1 1-14 14" fill="none" stroke="#6AB0F3" stroke-width="3.5" stroke-linecap="round"/></svg>
+      </div><p>টাইমার</p></button>
+      <button class="ps-item" data-act="task"><div class="ps-tile">
+        <svg width="44" height="30" viewBox="0 0 44 30"><rect x="1" y="1" width="7" height="7" rx="2" fill="none" stroke="#6AB0F3" stroke-width="1.6"/><path d="M2.6 4.6l1.6 1.6 2.6-3" fill="none" stroke="#6AB0F3" stroke-width="1.5"/><rect x="12" y="3.5" width="30" height="2.4" rx="1.2" fill="rgba(255,255,255,.3)"/><rect x="1" y="12" width="7" height="7" rx="2" fill="none" stroke="#6AB0F3" stroke-width="1.6"/><rect x="12" y="14.5" width="26" height="2.4" rx="1.2" fill="rgba(255,255,255,.3)"/><rect x="1" y="23" width="7" height="7" rx="2" fill="none" stroke="#6AB0F3" stroke-width="1.6"/><rect x="12" y="25.5" width="22" height="2.4" rx="1.2" fill="rgba(255,255,255,.3)"/></svg>
+      </div><p>নতুন কাজ</p></button>
+      <button class="ps-item" data-act="stopwatch"><div class="ps-tile">
+        <svg width="54" height="32" viewBox="0 0 54 32"><text x="27" y="17" text-anchor="middle" font-family="Hind Siliguri,sans-serif" font-weight="700" font-size="15" fill="#F2F5FA">00:42</text><rect x="12" y="23" width="14" height="6" rx="3" fill="#6AB0F3" opacity=".55"/><rect x="29" y="23" width="13" height="6" rx="3" fill="rgba(255,255,255,.2)"/></svg>
+      </div><p>স্টপওয়াচ</p></button>
+      <button class="ps-item" data-act="routine"><div class="ps-tile">
+        <svg width="50" height="30" viewBox="0 0 50 30"><rect x="2" y="2" width="38" height="6" rx="3" fill="#6AB0F3" opacity=".8"/><rect x="2" y="12" width="28" height="6" rx="3" fill="#6AB0F3" opacity=".4"/><rect x="2" y="22" width="46" height="6" rx="3" fill="#6AB0F3" opacity=".6"/></svg>
+      </div><p>নতুন রুটিন</p></button>
+      <button class="ps-item" data-act="record"><div class="ps-tile">
+        <svg width="46" height="30" viewBox="0 0 46 30"><rect x="2" y="18" width="6" height="12" rx="2" fill="#6AB0F3" opacity=".45"/><rect x="11" y="10" width="6" height="20" rx="2" fill="#6AB0F3" opacity=".45"/><rect x="20" y="15" width="6" height="15" rx="2" fill="#6AB0F3" opacity=".45"/><rect x="29" y="2" width="6" height="28" rx="2" fill="#6AB0F3"/><rect x="38" y="12" width="6" height="18" rx="2" fill="#6AB0F3" opacity=".45"/></svg>
+      </div><p>রেকর্ড যোগ</p></button>
+    </div></div>
+
+    <!-- তৈরি করো -->
+    <div class="ps-title">তৈরি করো</div>
+    <div class="ps-scroll"><div class="ps-grid">
+      <button class="ps-item" data-act="otto"><div class="ps-tile">
+        <svg width="58" height="32" viewBox="0 0 58 32"><rect x="2" y="2" width="38" height="11" rx="5.5" fill="rgba(255,255,255,.12)"/><rect x="7" y="6" width="22" height="3" rx="1.5" fill="rgba(255,255,255,.4)"/><circle cx="7" cy="25" r="5" fill="#6AB0F3"/><rect x="18" y="19" width="38" height="12" rx="6" fill="#6AB0F3"/><rect x="24" y="23.5" width="24" height="3" rx="1.5" fill="#F2F5FA"/></svg>
+      </div><p>Otto-কে জিজ্ঞেস</p></button>
+    </div></div>
+  </div>
+</div>
 <script>
 /* Bangla translations. English text is the source; this file only maps it to Bangla for display.
    Your own task names, notes and logs are never translated. */
@@ -1348,7 +1463,7 @@ function openRoutine(){go('routine')}
 </script>
 <script>
 "use strict";
-var APP_VERSION='3.16.23',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
+var APP_VERSION='3.16.25',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
 var SUBJ=[];
 var FS={xs:[0.8,'Very small'],s:[0.88,'Small'],ls:[0.92,'Lower medium'],m:[0.95,'Medium'],um:[1.05,'Upper medium'],l:[1.15,'Large'],xl:[1.3,'Very large']};
 var DRE=/^\d{4}-\d{2}-\d{2}$/;
@@ -1442,28 +1557,45 @@ document.addEventListener('click',function(e){
   if(t.closest&&t.closest('#fab'))return;
   closeFabMenu()},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeFabMenu()});
-/* ---------- Center + bottom sheet (v3.16.23) ---------- */
-var navSheetItems=[];
-function navSheetList(){return[
- {icon:'<path d="M12 5v14M5 12h14"/>',label:__L('New task','নতুন কাজ'),run:function(){addOpen=DRE.test(selKey)?selKey:curDate();addAI=false;addCfm=null;addMore=false;render(true)}},
- {icon:QA_ICONS.timer,label:__L('Start timer','টাইমার শুরু করুন'),run:function(){if(tab!=='timer')prevTab=tab;go('timer')}},
- {icon:aiMarkFrag(),label:__L('Otto AI','Otto AI'),run:function(){prevTab=tab;go('aichat')}}
-]}
-function openNavSheet(){
-  closeNavSheet();
-  navSheetItems=navSheetList();
-  var w=document.createElement('div');w.className='navsheet';w.id='navsheet';
-  w.innerHTML='<div class="nscard" role="menu">'+navSheetItems.map(function(it,i){return'<button role="menuitem" data-ni="'+i+'"><svg viewBox="0 0 24 24">'+it.icon+'</svg><span>'+esc(it.label)+'</span></button>'}).join('')+'</div>';
-  w.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('button[data-ni]'):null;
-    if(b){var it=navSheetItems[+b.getAttribute('data-ni')];closeNavSheet();if(it)it.run();return}
-    if(e.target===w)closeNavSheet();
-  });
-  document.body.appendChild(w);
+/* ---------- Plus bottom sheet (v3.16.24, supplied plus-sheet.html) ---------- */
+function psRecentTasks(){
+  var all=(state.routine&&state.routine.tasks)||[];
+  var ix=all.map(function(t,i){return i});
+  ix.sort(function(a,b){var ta=all[a],tb=all[b];if(ta.date!==tb.date)return ta.date<tb.date?1:-1;return b-a});
+  return ix.slice(0,3).map(function(i){return all[i]});
 }
-function closeNavSheet(){var w=document.getElementById('navsheet');if(w)w.remove();navSheetItems=[]}
-function toggleNavSheet(){if(document.getElementById('navsheet'))closeNavSheet();else openNavSheet()}
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeNavSheet()});
+function psRecentHtml(){
+  var bn=state.prefs.lang==='bn';
+  var td=today(),yd=isoOf(new Date(Date.now()-864e5));
+  return psRecentTasks().map(function(t){
+    var sub=t.date===td?(bn?'কাজ · আজ':'Task · Today'):t.date===yd?(bn?'কাজ · গতকাল':'Task · Yesterday'):(bn?'কাজ · ':'Task · ')+fmtDate(t.date);
+    return '<div class="ps-rc"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="#6AB0F3" stroke-width="2.2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="#6AB0F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>'+esc(String(t.text||'').slice(0,15))+'</b><span>'+esc(sub)+'</span></div></div>';
+  }).join('');
+}
+function psRenderRecent(){
+  var rc=document.querySelector('.ps-recent');
+  if(!rc)return;
+  var h=psRecentHtml();
+  rc.innerHTML=h;
+  var sc=rc.parentElement,ti=sc?sc.previousElementSibling:null;
+  var show=!!h;
+  if(sc)sc.style.display=show?'':'none';
+  if(ti)ti.style.display=show?'':'none';
+}
+function psRunAct(a){
+  if(a==='timer'){if(tab!=='timer')prevTab=tab;go('timer')}
+  else if(a==='task'){addOpen=DRE.test(selKey)?selKey:curDate();addAI=false;addCfm=null;addMore=false;render(true)}
+  else if(a==='stopwatch'){if(tab!=='stopwatch')prevTab=tab;go('stopwatch')}
+  else if(a==='routine'){createDayDlg()}
+  else if(a==='record'){recDlg(today())}
+  else if(a==='otto'){prevTab=tab;go('aichat')}
+}
+function openPlusSheet(){psRenderRecent();var s=document.getElementById('psSheet'),b=document.getElementById('psBackdrop');if(s)s.classList.add('open');if(b)b.classList.add('open')}
+function closePlusSheet(){var s=document.getElementById('psSheet'),b=document.getElementById('psBackdrop');if(s)s.classList.remove('open');if(b)b.classList.remove('open');var bar=document.getElementById('psSearchbar');if(bar)bar.classList.remove('open');var inp=document.getElementById('psSearchInput');if(inp)inp.value='';psFilterSearch('')}
+function psToggleSearch(){var bar=document.getElementById('psSearchbar');if(!bar)return;var open=bar.classList.toggle('open');var inp=document.getElementById('psSearchInput');if(open){if(inp)inp.focus()}else{if(inp)inp.value='';psFilterSearch('')}}
+function psFilterSearch(q){q=(q||'').trim();var items=document.querySelectorAll('.ps-item');items.forEach(function(b){var p=b.querySelector('p');var label=p?p.textContent.trim():'';b.style.display=(!q||label.indexOf(q)>-1)?'':'none'});var sheet=document.getElementById('psSheet');if(!sheet)return;sheet.querySelectorAll('.ps-title').forEach(function(t){var sc=t.nextElementSibling;if(!sc||!sc.classList.contains('ps-scroll'))return;if(!sc.querySelector('.ps-grid'))return;var any=false;sc.querySelectorAll('.ps-item').forEach(function(b){if(b.style.display!=='none')any=true});t.style.display=any?'':'none';sc.style.display=any?'':'none'})}
+document.querySelectorAll('.ps-item').forEach(function(b){b.addEventListener('click',function(){closePlusSheet();psRunAct(b.dataset.act)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlusSheet()});
 document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var t=e.target;if(!t||t.id!=='qadd')return;var v=(t.value||'').trim();if(!v)return;var k=selKey;if(!DRE.test(k))k=today();var g=guessSubj(v);mutate(function(){if(state.demo)clearDemo();ensureDay(k);R().tasks.push({id:uid(),date:k,subj:g?[g]:[],chapter:'',text:v.slice(0,200),mins:null});},__L('Task added.','কাজ যোগ হয়েছে।'));setTimeout(function(){var q2=document.getElementById('qadd');if(q2)q2.focus()},60)});
 document.addEventListener('click',function(e){var g=e.target.closest?e.target.closest('[data-recbar]'):null;if(!g)return;var v=+g.dataset.recbar;recSel=(recSel===v?-1:v);render(true)});
 document.addEventListener('click',function(e){var g=e.target.closest?e.target.closest('[data-pie]'):null;if(!g)return;var v=+g.dataset.pie;pieSel=(pieSel===v?-1:v);render(true)});
@@ -1963,7 +2095,7 @@ function reminderCard(){if(!state.prefs.pushOn&&'serviceWorker' in navigator&&'P
   h+=(state.prefs.pushOn?'<p class="sub" style="margin:10px 0 0">✓ '+(bn?'নোটিফিকেশন চালু আছে':'Notifications are on')+'</p>':'<button class="ghost sm" data-act="pushsub" style="margin-top:10px;width:100%"><svg class="ic ic18" style="margin-right:8px"><use href="#i-bell"/></svg>'+(bn?'নোটিফিকেশন চালু করুন':'Enable notifications')+'</button>')+'</section>';
   return h;
 }
-function whatsNewCard(){var __wnSeen=state.prefs.seenVersion===APP_VERSION;var bn=state.prefs.lang==='bn';var WN={'3.16.22':{bn:['হোমের ব্যানারগুলো এখন আরও বড় দেখাবে, আর বর্ডারটা প্রতিটা ব্যানার ছবির গায়েই থাকবে — স্লাইড করলে বর্ডারও ছবির সাথে যাবে।'],en:['The Home banners are now bigger, and the border sits on each banner image itself — it slides along with the image.']},'3.16.23':{bn:['হোমের নিচের মেনু বদলেছে — মাঝখানে নতুন + বোতাম এসেছে, আর ভাসমান বোতাম দুটো সরিয়ে দেওয়া হয়েছে।'],en:['The Home bottom menu changed — a new + button in the center, and the two floating buttons are gone.']}};;var items=(WN[APP_VERSION]&&(WN[APP_VERSION][bn?'bn':'en']))||(bn?['\u098f\u0987 \u0986\u09aa\u09a1\u09c7\u099f\u09c7 \u0995\u09bf\u099b\u09c1 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u098f\u09b8\u09c7\u099b\u09c7\u0964']:['Improvements in this update.']);window.__wnItems=items;if(__wnSeen)return'';try{state.prefs.seenVersion=APP_VERSION;save()}catch(e){}return '<section class="card"><h2 style="margin:0">'+(bn?'নতুন কী এলো \u2014 '+APP_VERSION:'What\'s new \u2014 '+APP_VERSION)+'</h2><ul style="margin:10px 0">'+items.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><button class="sm" data-act="seenew" style="width:100%">'+(bn?'বুঝেছি':'Understood')+'</button></section>'}
+function whatsNewCard(){var __wnSeen=state.prefs.seenVersion===APP_VERSION;var bn=state.prefs.lang==='bn';var WN={'3.16.24':{bn:['নিচের + বোতামে চাপলে এখন নতুন শিট খোলে — টাইমার, কাজ, রেকর্ডসহ সব দ্রুত কাজ এক জায়গায়, সাম্প্রতিক কাজও দেখা যায়।'],en:['Tapping the + button now opens a new sheet — timer, tasks, records and all quick actions in one place, with your recent tasks too.']},'3.16.25':{bn:['+ শিটে এখন শুধু আগের দ্রুত কাজগুলো আছে, আর শিটের ওপরে সার্চ আইকনে চাপলে যেকোনো কাজ খুঁজে নেওয়া যায়।'],en:['The + sheet now shows only the original quick actions, and the search icon on top lets you find any action.']}};;var items=(WN[APP_VERSION]&&(WN[APP_VERSION][bn?'bn':'en']))||(bn?['\u098f\u0987 \u0986\u09aa\u09a1\u09c7\u099f\u09c7 \u0995\u09bf\u099b\u09c1 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u098f\u09b8\u09c7\u099b\u09c7\u0964']:['Improvements in this update.']);window.__wnItems=items;if(__wnSeen)return'';try{state.prefs.seenVersion=APP_VERSION;save()}catch(e){}return '<section class="card"><h2 style="margin:0">'+(bn?'নতুন কী এলো \u2014 '+APP_VERSION:'What\'s new \u2014 '+APP_VERSION)+'</h2><ul style="margin:10px 0">'+items.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><button class="sm" data-act="seenew" style="width:100%">'+(bn?'বুঝেছি':'Understood')+'</button></section>'}
 function smartRevisionCard(){var bn=state.prefs.lang==='bn';var wk=(state.weak||[]).filter(function(w){return !w.done});var ms=state.mistakes||[];if(!wk.length&&!ms.length)return'';var items=wk.slice(0,3).map(function(w){return'<div class="item"><b>'+esc(w.subject+(w.chapter?' · '+w.chapter:''))+'</b>'+(w.note?'<small>'+esc(w.note)+'</small>':'')+'</div>'}).join('');if(wk.length<3)items+=ms.slice(0,3-wk.length).map(function(m){return'<div class="item"><b>'+esc(m.subject+(m.chapter?' · '+m.chapter:''))+'</b><small>'+esc(m.what)+'</small></div>'}).join('');return '<section class="card"><h2 style="margin:0">'+(bn?'স্মার্ট রিভিশন':'Smart revision')+'</h2>'+items+'<button class="sm" data-act="gologs" style="width:100%"><svg class="ic ic18" style="margin-right:8px"><use href="#i-logs"/></svg>'+(bn?'লগ দেখুন':'See logs')+'</button></section>';}
 function analyticsCard(){var bn=state.prefs.lang==='bn';var td=today();var past=(R().tasks||[]).filter(function(t){return t.date&&t.date<=td});if(!past.length)return'';var done=past.filter(isDone).length;var overdue=past.filter(function(t){return !isDone(t)&&t.date<td}).length;var hp2=dayLoad(td),hd2=logged(td);var msg=overdue>0?(bn?overdue+'টি কাজ পিছিয়ে আছে।':overdue+' tasks behind.'):(bn?'সব ঠিক আছে, পিছিয়ে নেই।':'On track, nothing behind.');return '<section class="card"><h2 style="margin:0">'+(bn?'পড়ার হিসাব':'Study analytics')+'</h2><p class="sub">'+msg+'</p><div class="item"><b>'+(bn?'আজ পর্যন্ত কাজ':'Tasks up to today')+'</b><small>'+done+' / '+past.length+' '+(bn?'শেষ':'done')+'</small></div><div class="item"><b>'+(bn?'আজকের পড়া':'Today studied')+'</b><small>'+fmtMin(hd2)+' / '+fmtMin(hp2)+'</small></div><button class="sm" data-act="gorecords" style="width:100%"><svg class="ic ic18" style="margin-right:8px"><use href="#i-records"/></svg>'+(bn?'রেকর্ড দেখুন':'See records')+'</button></section>';}
 function tasksSummaryCard(){
@@ -5109,7 +5241,7 @@ document.addEventListener('click',function(e){
     case'homecountdowns':homeView='countdowns';try{history.pushState({tab:'home',homeView:'countdowns'},'')}catch(e){}render();window.scrollTo(0,0);break;case'gosubjects':homeView='subjects';try{history.pushState({tab:'home',homeView:'subjects'},'')}catch(e){}render();window.scrollTo(0,0);break;case'subjmenu':subjMenu=(subjMenu===D.n?'':D.n);render(true);break;
     case'homereminders':homeView='reminders';try{history.pushState({tab:'home',homeView:'reminders'},'')}catch(e){}render();window.scrollTo(0,0);break;
     case'backhome':homeView='';render();window.scrollTo(0,0);break;
-    case'fab':toggleFabMenu();break;case'navplus':toggleNavSheet();break;
+    case'fab':toggleFabMenu();break;case'navplus':openPlusSheet();break;
     case'addrec':recDlg(D.k);break;case'riskstart':if(tab!=='timer')prevTab=tab;go('timer');break;
     case'addnote':noteDlg(D.k||today());break;
     case'rmroutine':guardedWipe('routine');break;
