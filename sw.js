@@ -3,7 +3,7 @@
 /* CACHE v29: notification icon cached. */
 /* CACHE v30: notification tap navigates to deep links (#messages). */
 /* CACHE v31: install caches each file on its own, so one failed download on weak Wi-Fi no longer leaves the cache empty. */
-/* CACHE v32: 16 locally-bundled font files (Hind Siliguri / Sora / Poppins / Anton / Archivo Black) pre-cached for offline Bangla. */
+/* CACHE v32: 16 locally-bundled font files pre-cached for offline Bangla (v3.16.32: Sora / Anton / Archivo Black removed — 12 remain: Hind Siliguri / Poppins). */
 /* CACHE v34: manifest icons (icon-192/512 + maskable) pre-cached so the installed icon works offline. */
 /* CACHE v37: v3.10.0 UX-audit bundle (pill, catch-up, tour, B7-B13, B4, recDlg). */
 /* CACHE v38: OFFLINE FIX — Firebase SDKs cached (the v3.5.5 fix, never pushed: without it the module script's imports fail and the app stalls offline); install retries + activate self-heal so a failed download on weak Wi-Fi never leaves the app unopenable offline; network errors fall back to the saved copy instead of an error page; the app can ask for a re-save (CACHE_NOW). */
@@ -11,10 +11,10 @@
 /* CACHE v40: version-check fetches (?vercheck=1) bypass the 4s cache race so the update bar reads the real latest index.html (v3.15.71). */
 /* CACHE v41: school picker data (schools/*.json) loads on demand, network-first + cached after first load; Edit Profile rework (v3.15.73). */
 /* CACHE v43: OFFLINE FIX — activate deletes old caches ONLY after verifying ESSENTIAL files are in the new cache (a failed heal on weak data used to wipe the only offline copy → ERR_FAILED); install retries ESSENTIAL 3x; navigations fall back to a small offline page instead of Response.error(). */
-const CACHE='agradia-cache-v97',FONTS='agradia-fonts',FB='agradia-firebase-v1';
+const CACHE='agradia-cache-v98',FONTS='agradia-fonts',FB='agradia-firebase-v1';
 const FB_FILES=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js'];
 const ESSENTIAL=['./','./index.html','./manifest.json','./workout.js','./workout.css'];
-const FILES=['./','./index.html','./manifest.json','./habit-icons.svg','./icon.svg','./icon-maskable.svg','./notif-icon.svg','./workout.js','./workout.css','./dicebear-core.mjs','./avataaars.json','./qrcode-generator.js','./assets/banner-data.js','./fonts/hind-siliguri-400-bengali.woff2','./fonts/hind-siliguri-400-latin.woff2','./fonts/hind-siliguri-500-bengali.woff2','./fonts/hind-siliguri-500-latin.woff2','./fonts/hind-siliguri-600-bengali.woff2','./fonts/hind-siliguri-600-latin.woff2','./fonts/hind-siliguri-700-bengali.woff2','./fonts/hind-siliguri-700-latin.woff2','./fonts/sora-600-latin.woff2','./fonts/sora-700-latin.woff2','./fonts/poppins-400-latin.woff2','./fonts/poppins-500-latin.woff2','./fonts/poppins-600-latin.woff2','./fonts/poppins-700-latin.woff2','./fonts/anton-400-latin.woff2','./fonts/archivo-black-400-latin.woff2'];
+const FILES=['./','./index.html','./manifest.json','./habit-icons.svg','./icon.svg','./icon-maskable.svg','./notif-icon.svg','./workout.js','./workout.css','./dicebear-core.mjs','./avataaars.json','./qrcode-generator.js','./assets/banner-data.js','./fonts/hind-siliguri-400-bengali.woff2','./fonts/hind-siliguri-400-latin.woff2','./fonts/hind-siliguri-500-bengali.woff2','./fonts/hind-siliguri-500-latin.woff2','./fonts/hind-siliguri-600-bengali.woff2','./fonts/hind-siliguri-600-latin.woff2','./fonts/hind-siliguri-700-bengali.woff2','./fonts/hind-siliguri-700-latin.woff2','./fonts/poppins-400-latin.woff2','./fonts/poppins-500-latin.woff2','./fonts/poppins-600-latin.woff2','./fonts/poppins-700-latin.woff2'];
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function addTry(c,u){return c.add(u).then(function(){return true}).catch(function(){return false})}
 function addRetry(c,u,tries){return addTry(c,u).then(function(ok){if(ok||tries<=1)return ok;return sleep(2000).then(function(){return addRetry(c,u,tries-1)})})}
