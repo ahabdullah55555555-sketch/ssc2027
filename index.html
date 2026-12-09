@@ -154,19 +154,11 @@ label.f{color:var(--muted);font-size:15px;display:block;margin-top:6px}
     display:flex;flex-direction:column}
   .ps-sheet.open{transform:translateY(0)}
 
-  .ps-handle{width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:10px auto 0}
-  .ps-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px}
+  .ps-handle{width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:10px auto 0;touch-action:none}
+  .ps-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px;touch-action:none}
   .ps-head h2{font-size:20px;font-weight:700;margin:0}
-  .ps-close{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.08);
+  .ps-close{width:34px;height:34px;border:none;background:transparent;
     color:var(--txt);font-size:18px;display:grid;place-items:center;cursor:pointer;margin:0;padding:0}
-  .ps-head-btns{display:flex;align-items:center;gap:8px}
-  .ps-search{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.08);
-    color:var(--txt);display:grid;place-items:center;cursor:pointer;margin:0;padding:0}
-  .ps-searchbar{display:none;padding:8px 16px 0}
-  .ps-searchbar.open{display:block}
-  .ps-searchinput{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--tile);
-    color:var(--txt);font-family:inherit;font-size:15px;padding:0 14px;outline:none}
-  .ps-searchinput::placeholder{color:var(--sub)}
 
   .ps-body{flex:1;overflow-y:auto;padding:4px 0 24px}
   .ps-title{font-size:14px;font-weight:700;color:var(--sub);padding:14px 16px 8px}
@@ -952,13 +944,7 @@ small,.sub,.stat span,label.f,.hl,.dlab,.rdnote,.cel-sub,.pill,.chip,.tchip,.tch
   <div class="ps-handle"></div>
   <div class="ps-head">
     <h2>নতুন কী করবে?</h2>
-    <div class="ps-head-btns">
-      <button class="ps-search" onclick="psToggleSearch()" aria-label="খুঁজুন"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F5FA" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
-      <button class="ps-close" onclick="closePlusSheet()" aria-label="বন্ধ">✕</button>
-    </div>
-  </div>
-  <div class="ps-searchbar" id="psSearchbar">
-    <input class="ps-searchinput" id="psSearchInput" type="search" placeholder="খুঁজুন..." oninput="psFilterSearch(this.value)" aria-label="খুঁজুন">
+    <button class="ps-close" onclick="closePlusSheet()" aria-label="বন্ধ">✕</button>
   </div>
 
   <div class="ps-body">
@@ -984,6 +970,15 @@ small,.sub,.stat span,label.f,.hl,.dlab,.rdnote,.cel-sub,.pill,.chip,.tchip,.tch
       <button class="ps-item" data-act="record"><div class="ps-tile">
         <svg width="46" height="30" viewBox="0 0 46 30"><rect x="2" y="18" width="6" height="12" rx="2" fill="#6AB0F3" opacity=".45"/><rect x="11" y="10" width="6" height="20" rx="2" fill="#6AB0F3" opacity=".45"/><rect x="20" y="15" width="6" height="15" rx="2" fill="#6AB0F3" opacity=".45"/><rect x="29" y="2" width="6" height="28" rx="2" fill="#6AB0F3"/><rect x="38" y="12" width="6" height="18" rx="2" fill="#6AB0F3" opacity=".45"/></svg>
       </div><p>রেকর্ড যোগ</p></button>
+      <button class="ps-item" data-act="backlog"><div class="ps-tile">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6AB0F3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>
+      </div><p>ব্যাকলগে যোগ</p></button>
+      <button class="ps-item" data-act="schtask"><div class="ps-tile">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6AB0F3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      </div><p>সময়সূচিতে যোগ</p></button>
+      <button class="ps-item" data-act="workout"><div class="ps-tile">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6AB0F3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7v10M4 9v6M17 7v10M20 9v6M7 12h10"/></svg>
+      </div><p>ওয়ার্কআউট শুরু</p></button>
     </div></div>
 
     <!-- তৈরি করো -->
@@ -992,6 +987,9 @@ small,.sub,.stat span,label.f,.hl,.dlab,.rdnote,.cel-sub,.pill,.chip,.tchip,.tch
       <button class="ps-item" data-act="otto"><div class="ps-tile">
         <svg width="58" height="32" viewBox="0 0 58 32"><rect x="2" y="2" width="38" height="11" rx="5.5" fill="rgba(255,255,255,.12)"/><rect x="7" y="6" width="22" height="3" rx="1.5" fill="rgba(255,255,255,.4)"/><circle cx="7" cy="25" r="5" fill="#6AB0F3"/><rect x="18" y="19" width="38" height="12" rx="6" fill="#6AB0F3"/><rect x="24" y="23.5" width="24" height="3" rx="1.5" fill="#F2F5FA"/></svg>
       </div><p>Otto-কে জিজ্ঞেস</p></button>
+      <button class="ps-item" data-act="note"><div class="ps-tile">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6AB0F3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+      </div><p>নোট যোগ</p></button>
     </div></div>
   </div>
 </div>
@@ -1463,7 +1461,7 @@ function openRoutine(){go('routine')}
 </script>
 <script>
 "use strict";
-var APP_VERSION='3.16.25',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
+var APP_VERSION='3.16.26',AI_HIDDEN=false,ACCENT_HIDDEN=true,PUSH_VAPID='BFnJLjpn2JkaVAec4Bv_7KoKeKSklAEOcSNM1j955Tt6M5PTuAaK7d2B2ZL1ogvZ8roWxXLGBKFCTQIdhRw1q_A',CALL_HIDDEN=true,SCHEMA=2,KEY='ssc2027.data.v2',OLDKEY='ssc2027.tracker.v1';
 var SUBJ=[];
 var FS={xs:[0.8,'Very small'],s:[0.88,'Small'],ls:[0.92,'Lower medium'],m:[0.95,'Medium'],um:[1.05,'Upper medium'],l:[1.15,'Large'],xl:[1.3,'Very large']};
 var DRE=/^\d{4}-\d{2}-\d{2}$/;
@@ -1589,12 +1587,22 @@ function psRunAct(a){
   else if(a==='routine'){createDayDlg()}
   else if(a==='record'){recDlg(today())}
   else if(a==='otto'){prevTab=tab;go('aichat')}
+  else if(a==='backlog'){taskForm(null,null)}
+  else if(a==='schtask'){go('schedule');schDlg(schDate||today(),null)}
+  else if(a==='note'){noteDlg(today())}
+  else if(a==='workout'){try{if(typeof wkStartGuide==='function')wkStartGuide();else go('workout')}catch(e){go('workout')}}
 }
 function openPlusSheet(){psRenderRecent();var s=document.getElementById('psSheet'),b=document.getElementById('psBackdrop');if(s)s.classList.add('open');if(b)b.classList.add('open')}
-function closePlusSheet(){var s=document.getElementById('psSheet'),b=document.getElementById('psBackdrop');if(s)s.classList.remove('open');if(b)b.classList.remove('open');var bar=document.getElementById('psSearchbar');if(bar)bar.classList.remove('open');var inp=document.getElementById('psSearchInput');if(inp)inp.value='';psFilterSearch('')}
-function psToggleSearch(){var bar=document.getElementById('psSearchbar');if(!bar)return;var open=bar.classList.toggle('open');var inp=document.getElementById('psSearchInput');if(open){if(inp)inp.focus()}else{if(inp)inp.value='';psFilterSearch('')}}
-function psFilterSearch(q){q=(q||'').trim();var items=document.querySelectorAll('.ps-item');items.forEach(function(b){var p=b.querySelector('p');var label=p?p.textContent.trim():'';b.style.display=(!q||label.indexOf(q)>-1)?'':'none'});var sheet=document.getElementById('psSheet');if(!sheet)return;sheet.querySelectorAll('.ps-title').forEach(function(t){var sc=t.nextElementSibling;if(!sc||!sc.classList.contains('ps-scroll'))return;if(!sc.querySelector('.ps-grid'))return;var any=false;sc.querySelectorAll('.ps-item').forEach(function(b){if(b.style.display!=='none')any=true});t.style.display=any?'':'none';sc.style.display=any?'':'none'})}
+function closePlusSheet(){var s=document.getElementById('psSheet'),b=document.getElementById('psBackdrop');if(s)s.classList.remove('open');if(b)b.classList.remove('open')}
 document.querySelectorAll('.ps-item').forEach(function(b){b.addEventListener('click',function(){closePlusSheet();psRunAct(b.dataset.act)})});
+/* drag/swipe-to-close on the handle + header (v3.16.26) — touch + mouse.
+   Drag target is .ps-handle and .ps-head only; .ps-body scrolling and the
+   search input are untouched. A tap (no drag) does nothing. */
+var psDragY0=0,psDragDY=0,psDragT0=0,psDragOn=false;
+function psDragStart(y){var s=document.getElementById('psSheet');if(!s||!s.classList.contains('open'))return;psDragOn=true;psDragY0=y;psDragDY=0;psDragT0=Date.now();s.style.transition='none'}
+function psDragMove(y){if(!psDragOn)return;var s=document.getElementById('psSheet');if(!s)return;psDragDY=Math.max(0,y-psDragY0);s.style.transform='translateY('+psDragDY+'px)'}
+function psDragEnd(){if(!psDragOn)return;psDragOn=false;var s=document.getElementById('psSheet');if(!s)return;var dt=Date.now()-psDragT0;var far=psDragDY>100,fast=psDragDY>60&&dt<300;if(far||fast){s.style.transition='transform .25s ease-in';s.style.transform='translateY(100%)';setTimeout(function(){s.style.transform='';s.style.transition='';closePlusSheet()},250)}else{s.style.transition='';s.style.transform=''}}
+(function(){function bind(el){if(!el)return;el.addEventListener('touchstart',function(e){if(e.touches&&e.touches.length===1)psDragStart(e.touches[0].clientY)},{passive:true});el.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length===1)psDragMove(e.touches[0].clientY)},{passive:true});el.addEventListener('touchend',function(){psDragEnd()},{passive:true});el.addEventListener('touchcancel',function(){psDragEnd()},{passive:true});el.addEventListener('mousedown',function(e){if(e.button===0)psDragStart(e.clientY)})}bind(document.querySelector('.ps-handle'));bind(document.querySelector('.ps-head'));document.addEventListener('mousemove',function(e){if(psDragOn)psDragMove(e.clientY)});document.addEventListener('mouseup',function(){if(psDragOn)psDragEnd()})})();
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlusSheet()});
 document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var t=e.target;if(!t||t.id!=='qadd')return;var v=(t.value||'').trim();if(!v)return;var k=selKey;if(!DRE.test(k))k=today();var g=guessSubj(v);mutate(function(){if(state.demo)clearDemo();ensureDay(k);R().tasks.push({id:uid(),date:k,subj:g?[g]:[],chapter:'',text:v.slice(0,200),mins:null});},__L('Task added.','কাজ যোগ হয়েছে।'));setTimeout(function(){var q2=document.getElementById('qadd');if(q2)q2.focus()},60)});
 document.addEventListener('click',function(e){var g=e.target.closest?e.target.closest('[data-recbar]'):null;if(!g)return;var v=+g.dataset.recbar;recSel=(recSel===v?-1:v);render(true)});
@@ -2095,7 +2103,7 @@ function reminderCard(){if(!state.prefs.pushOn&&'serviceWorker' in navigator&&'P
   h+=(state.prefs.pushOn?'<p class="sub" style="margin:10px 0 0">✓ '+(bn?'নোটিফিকেশন চালু আছে':'Notifications are on')+'</p>':'<button class="ghost sm" data-act="pushsub" style="margin-top:10px;width:100%"><svg class="ic ic18" style="margin-right:8px"><use href="#i-bell"/></svg>'+(bn?'নোটিফিকেশন চালু করুন':'Enable notifications')+'</button>')+'</section>';
   return h;
 }
-function whatsNewCard(){var __wnSeen=state.prefs.seenVersion===APP_VERSION;var bn=state.prefs.lang==='bn';var WN={'3.16.24':{bn:['নিচের + বোতামে চাপলে এখন নতুন শিট খোলে — টাইমার, কাজ, রেকর্ডসহ সব দ্রুত কাজ এক জায়গায়, সাম্প্রতিক কাজও দেখা যায়।'],en:['Tapping the + button now opens a new sheet — timer, tasks, records and all quick actions in one place, with your recent tasks too.']},'3.16.25':{bn:['+ শিটে এখন শুধু আগের দ্রুত কাজগুলো আছে, আর শিটের ওপরে সার্চ আইকনে চাপলে যেকোনো কাজ খুঁজে নেওয়া যায়।'],en:['The + sheet now shows only the original quick actions, and the search icon on top lets you find any action.']}};;var items=(WN[APP_VERSION]&&(WN[APP_VERSION][bn?'bn':'en']))||(bn?['\u098f\u0987 \u0986\u09aa\u09a1\u09c7\u099f\u09c7 \u0995\u09bf\u099b\u09c1 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u098f\u09b8\u09c7\u099b\u09c7\u0964']:['Improvements in this update.']);window.__wnItems=items;if(__wnSeen)return'';try{state.prefs.seenVersion=APP_VERSION;save()}catch(e){}return '<section class="card"><h2 style="margin:0">'+(bn?'নতুন কী এলো \u2014 '+APP_VERSION:'What\'s new \u2014 '+APP_VERSION)+'</h2><ul style="margin:10px 0">'+items.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><button class="sm" data-act="seenew" style="width:100%">'+(bn?'বুঝেছি':'Understood')+'</button></section>'}
+function whatsNewCard(){var __wnSeen=state.prefs.seenVersion===APP_VERSION;var bn=state.prefs.lang==='bn';var WN={'3.16.25':{bn:['+ শিটে এখন শুধু আগের দ্রুত কাজগুলো আছে, আর শিটের ওপরে সার্চ আইকনে চাপলে যেকোনো কাজ খুঁজে নেওয়া যায়।'],en:['The + sheet now shows only the original quick actions, and the search icon on top lets you find any action.']},'3.16.26':{bn:['+ শিটে আগের সব দ্রুত কাজ ফিরেছে — ব্যাকলগ, সময়সূচি, নোট, ওয়ার্কআউটসহ ১০টা; হ্যান্ডেল ধরে নিচে টানলেই শিট বন্ধ হবে; সার্চ সরিয়ে দেওয়া হয়েছে।'],en:['The + sheet has all 10 original quick actions back — backlog, schedule, note, workout included; drag the handle down to close it; search removed.']}};;var items=(WN[APP_VERSION]&&(WN[APP_VERSION][bn?'bn':'en']))||(bn?['\u098f\u0987 \u0986\u09aa\u09a1\u09c7\u099f\u09c7 \u0995\u09bf\u099b\u09c1 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u098f\u09b8\u09c7\u099b\u09c7\u0964']:['Improvements in this update.']);window.__wnItems=items;if(__wnSeen)return'';try{state.prefs.seenVersion=APP_VERSION;save()}catch(e){}return '<section class="card"><h2 style="margin:0">'+(bn?'নতুন কী এলো \u2014 '+APP_VERSION:'What\'s new \u2014 '+APP_VERSION)+'</h2><ul style="margin:10px 0">'+items.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><button class="sm" data-act="seenew" style="width:100%">'+(bn?'বুঝেছি':'Understood')+'</button></section>'}
 function smartRevisionCard(){var bn=state.prefs.lang==='bn';var wk=(state.weak||[]).filter(function(w){return !w.done});var ms=state.mistakes||[];if(!wk.length&&!ms.length)return'';var items=wk.slice(0,3).map(function(w){return'<div class="item"><b>'+esc(w.subject+(w.chapter?' · '+w.chapter:''))+'</b>'+(w.note?'<small>'+esc(w.note)+'</small>':'')+'</div>'}).join('');if(wk.length<3)items+=ms.slice(0,3-wk.length).map(function(m){return'<div class="item"><b>'+esc(m.subject+(m.chapter?' · '+m.chapter:''))+'</b><small>'+esc(m.what)+'</small></div>'}).join('');return '<section class="card"><h2 style="margin:0">'+(bn?'স্মার্ট রিভিশন':'Smart revision')+'</h2>'+items+'<button class="sm" data-act="gologs" style="width:100%"><svg class="ic ic18" style="margin-right:8px"><use href="#i-logs"/></svg>'+(bn?'লগ দেখুন':'See logs')+'</button></section>';}
 function analyticsCard(){var bn=state.prefs.lang==='bn';var td=today();var past=(R().tasks||[]).filter(function(t){return t.date&&t.date<=td});if(!past.length)return'';var done=past.filter(isDone).length;var overdue=past.filter(function(t){return !isDone(t)&&t.date<td}).length;var hp2=dayLoad(td),hd2=logged(td);var msg=overdue>0?(bn?overdue+'টি কাজ পিছিয়ে আছে।':overdue+' tasks behind.'):(bn?'সব ঠিক আছে, পিছিয়ে নেই।':'On track, nothing behind.');return '<section class="card"><h2 style="margin:0">'+(bn?'পড়ার হিসাব':'Study analytics')+'</h2><p class="sub">'+msg+'</p><div class="item"><b>'+(bn?'আজ পর্যন্ত কাজ':'Tasks up to today')+'</b><small>'+done+' / '+past.length+' '+(bn?'শেষ':'done')+'</small></div><div class="item"><b>'+(bn?'আজকের পড়া':'Today studied')+'</b><small>'+fmtMin(hd2)+' / '+fmtMin(hp2)+'</small></div><button class="sm" data-act="gorecords" style="width:100%"><svg class="ic ic18" style="margin-right:8px"><use href="#i-records"/></svg>'+(bn?'রেকর্ড দেখুন':'See records')+'</button></section>';}
 function tasksSummaryCard(){
